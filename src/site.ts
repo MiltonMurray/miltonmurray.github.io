@@ -4,7 +4,6 @@ export const SITE = {
   title: 'Milton Murray · Backend software engineer',
   description:
     'Backend software engineer with 7+ years of experience building reliable systems, enterprise integrations, and intelligent automation.',
-  status: 'Open to senior roles · remote',
   stack: ['.NET', 'C#', 'SQL Server'],
   aiTool: 'Claude Code',
   email: '',
