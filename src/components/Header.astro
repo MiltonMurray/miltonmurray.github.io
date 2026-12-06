@@ -1,5 +1,7 @@
 ---
 import Logo from './Logo.astro';
+import { SITE } from '../site';
+const resume = SITE.resume || '/resume.pdf';
 const path = Astro.url.pathname;
 const links = [
   { href: '/work/', label: 'Work', sec: 'work' },
@@ -14,6 +16,7 @@ const links = [
       {links.map((l) => (
         <a class="nav-link" href={l.href} data-sec={l.sec} aria-current={path.startsWith(l.href) && l.sec !== 'about' ? 'page' : undefined}>{l.label}</a>
       ))}
+      <a class="btn btn-sm btn-ghost" href={resume} target="_blank" rel="noopener">Resume</a>
       <a class="btn btn-sm" href="/#contact">Contact</a>
     </nav>
   </div>

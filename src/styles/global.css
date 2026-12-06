@@ -51,6 +51,12 @@ img { max-width: 100%; height: auto; }
 .btn:hover { text-decoration: none; background: #A3E1F8; }
 .btn:active { transform: translateY(1px); }
 .btn-sm { padding: 9px 18px; border-radius: 8px; font-size: 15px; }
+.btn-sm.btn-ghost { padding: 8px 17px; }
+@media (max-width: 600px) {
+  .site-header nav { gap: 10px 16px; }
+  .btn-sm { padding: 8px 13px; font-size: 14px; }
+  .btn-sm.btn-ghost { padding: 7px 12px; }
+}
 .btn-ghost { padding: 13px 24px; background: transparent; border: 1.5px solid var(--accent); color: var(--accent); }
 .btn-ghost:hover { background: rgba(124, 211, 245, 0.1); }
 

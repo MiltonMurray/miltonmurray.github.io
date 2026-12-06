@@ -12,7 +12,7 @@ export const SITE = {
   linkedin: 'https://www.linkedin.com/in/miltonmurray/',
   github: 'https://github.com/MiltonMurray',
   x: 'https://x.com/buildinstealth',
-  resume: '', // e.g. '/resume.pdf' after adding public/resume.pdf
+  resume: '', // header Resume button opens /resume.pdf (add public/resume.pdf); set a path here to also show the link in About
   now: '', // one line on what you are building or learning right now
   contactLine:
     "I'm always open to conversations about engineering, emerging technology, and opportunities to build something meaningful together.",
