@@ -6,7 +6,7 @@ export const SITE = {
     'Backend software engineer with 7+ years of experience building reliable systems, enterprise integrations, and intelligent automation.',
   stack: ['.NET', 'C#', 'SQL Server'],
   aiTool: 'Claude Code',
-  email: '',
+  email: 'miltonmurray@outlook.com',
   linkedin: 'https://www.linkedin.com/in/miltonmurray/',
   github: 'https://github.com/MiltonMurray',
   x: 'https://x.com/buildinstealth',
