@@ -16,5 +16,5 @@ export const SITE = {
   now: '', // one line on what you are building or learning right now
   contactLine:
     "I'm always open to conversations about engineering, emerging technology, and opportunities to build something meaningful together.",
-  availability: 'Open to senior engineering opportunities',
+  availability: 'Open to engineering opportunities · Remote preferred',
 };
