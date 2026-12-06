@@ -10,7 +10,10 @@ export const SITE = {
   email: '',
   linkedin: '',
   github: 'https://github.com/MiltonMurray',
+  x: '', // e.g. 'https://x.com/yourhandle'
   resume: '', // e.g. '/resume.pdf' after adding public/resume.pdf
   now: '', // one line on what you are building or learning right now
-  contactLine: '', // one line on what you want to hear about
+  contactLine:
+    "I'm always interested in meaningful engineering conversations, challenging problems, and opportunities to build something valuable.",
+  availability: 'Open to senior engineering opportunities',
 };
