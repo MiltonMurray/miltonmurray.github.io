@@ -6,7 +6,9 @@ export const SITE = {
     'Backend software engineer with 7+ years of experience building reliable systems, enterprise integrations, and intelligent automation.',
   stack: ['.NET', 'C#', 'SQL Server'],
   aiTool: 'Claude Code',
-  email: 'miltonmurray@outlook.com',
+  // Email is stored reversed + base64 so the address never appears as plain text in the page or repo.
+  // To change it: btoa('you@example.com'.split('').reverse().join('')) in a browser console.
+  emailEncoded: 'bW9jLmtvb2x0dW9AeWFycnVtbm90bGlt',
   linkedin: 'https://www.linkedin.com/in/miltonmurray/',
   github: 'https://github.com/MiltonMurray',
   x: 'https://x.com/buildinstealth',
