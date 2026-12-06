@@ -18,7 +18,7 @@ const posts = (await getPosts()).slice(0, 3);
       <p class="lede">Backend software engineer with 7+ years of experience building production systems, solving complex business problems, and applying intelligent automation. My focus is distributed systems, software architecture, and agentic engineering.</p>
       <div class="pills">
         {SITE.stack.map((s) => <span class="pill">{s}</span>)}
-        {SITE.aiTool && <span class="pill pill-accent">{SITE.aiTool}</span>}
+        {SITE.aiTool && <span class="pill">{SITE.aiTool}</span>}
       </div>
       <div class="ctas">
         <a class="btn" href="/work/">See my work</a>
