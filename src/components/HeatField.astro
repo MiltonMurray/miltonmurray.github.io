@@ -3,7 +3,9 @@
 const cols = 64, rows = 38, pitch = 16, sz = 12;
 let seed = 11;
 const rand = () => ((seed = (seed * 9301 + 49297) % 233280), seed / 233280);
-const cells: { x: number; y: number; fill: string; op: string; tw?: string }[] = [];
+const cells: { x: number; y: number; fill: string; op: string; tw?: string; amber?: boolean }[] = [];
+// Three cells on the right glow amber, like live nodes among the cyan.
+const amberAt = new Set(['8-56', '17-61', '27-53']);
 for (let r = 0; r < rows; r++) {
   for (let c = 0; c < cols; c++) {
     const fx = c / (cols - 1);
@@ -22,17 +24,20 @@ for (let r = 0; r < rows; r++) {
     op *= 0.5 + 0.5 * t * t * (3 - 2 * t);
     // A small share of the bright cells on the right twinkle slowly, each on its own delay.
     const tw = lit && fx > 0.7 && rand() < 0.22 ? `${(rand() * 6).toFixed(2)}s` : undefined;
-    cells.push({ x: c * pitch + 2, y: r * pitch + 2, fill: lit || mid ? '#7CD3F5' : '#16222F', op: Math.min(op, 1).toFixed(2), tw });
+    const amber = amberAt.has(`${r}-${c}`);
+    cells.push({ x: c * pitch + 2, y: r * pitch + 2, fill: amber ? '#F0A64B' : lit || mid ? '#7CD3F5' : '#16222F', op: amber ? '0.95' : Math.min(op, 1).toFixed(2), tw: amber ? undefined : tw, amber });
   }
 }
 ---
 <svg class="heat" aria-hidden="true" focusable="false" viewBox={`0 0 ${cols * pitch} ${rows * pitch}`} preserveAspectRatio="xMaxYMid slice">
-  {cells.map((c) => <rect x={c.x} y={c.y} width={sz} height={sz} rx="2" fill={c.fill} fill-opacity={c.op} class={c.tw ? 'tw' : undefined} style={c.tw ? `animation-delay:${c.tw}` : undefined} />)}
+  {cells.map((c) => <rect x={c.x} y={c.y} width={sz} height={sz} rx="2" fill={c.fill} fill-opacity={c.op} class={c.amber ? 'amb' : c.tw ? 'tw' : undefined} style={c.tw ? `animation-delay:${c.tw}` : undefined} />)}
 </svg>
 <style>
   .heat { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; display: none; }
   @media (min-width: 1000px) { .heat { display: block; } }
   .tw { animation: twinkle 6s ease-in-out infinite; }
+  .amb { animation: twinkle 3.2s ease-in-out infinite; }
+  .amb:nth-of-type(2n) { animation-delay: 1.1s; }
   @keyframes twinkle { 0%, 100% { opacity: 1; } 50% { opacity: 0.25; } }
-  @media (prefers-reduced-motion: reduce) { .tw { animation: none; } }
+  @media (prefers-reduced-motion: reduce) { .tw, .amb { animation: none; } }
 </style>

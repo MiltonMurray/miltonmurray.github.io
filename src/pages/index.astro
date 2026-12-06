@@ -44,7 +44,7 @@ const posts = (await getPosts()).slice(0, 3);
     <section id="about" class="about reveal">
       <div class="about-side">
         <p class="eyebrow">About</p>
-        <h2 class="quote">“I’m not interested in simply doing more. I’m interested in becoming capable of more.”</h2>
+        <h2 class="quote"><span class="qm" aria-hidden="true">“</span>I’m not interested in simply doing more. I’m interested in becoming capable of more.</h2>
         <dl class="facts">
           <div><dt>Based in</dt><dd>Philadelphia, PA</dd></div>
           <div><dt>Experience</dt><dd>7+ years</dd></div>
@@ -79,11 +79,12 @@ const posts = (await getPosts()).slice(0, 3);
   .about { margin: clamp(64px, 7vw, 120px) 0; padding: clamp(32px, 4vw, 72px); display: grid; grid-template-columns: 1fr; gap: clamp(32px, 4vw, 80px); background: var(--card); border: 1px solid var(--border); border-radius: 12px; }
   .eyebrow { margin: 0 0 16px; font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); }
   .quote { margin: 0; font-weight: 700; font-size: clamp(28px, 1.2rem + 1.6vw, 44px); line-height: 1.15; }
+  .qm { display: block; height: 0.5em; margin: 0.1em 0 0.12em -0.04em; font-family: Georgia, 'Times New Roman', serif; font-size: 2.4em; line-height: 1; color: var(--amber); opacity: 0.6; }
   .facts { margin: 32px 0 0; display: grid; gap: 0; border-top: 1px solid var(--border); }
   .facts div { display: grid; grid-template-columns: 110px 1fr; gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--border); font-size: 15px; }
   .facts dt { color: var(--muted); font-weight: 600; }
   .facts dd { margin: 0; }
-  .about-body p { margin: 0 0 22px; max-width: var(--measure); color: var(--ink); font-size: clamp(17px, 0.95rem + 0.3vw, 19px); line-height: 1.7; }
+  .about-body p { margin: 0 0 22px; max-width: var(--measure); color: var(--ink-3); font-size: clamp(17px, 0.95rem + 0.3vw, 19px); line-height: 1.7; }
   .about-body .lead { font-size: clamp(20px, 1.05rem + 0.5vw, 24px); line-height: 1.5; color: #EEF4FA; margin-bottom: 26px; }
   .about-body p:last-of-type { margin-bottom: 0; }
   .about-body .now { margin-top: 24px; }
