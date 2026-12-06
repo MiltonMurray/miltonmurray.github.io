@@ -1,0 +1,18 @@
+---
+import Base from '../../layouts/Base.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+import { getProjects } from '../../lib';
+const projects = await getProjects();
+---
+<Base title="Work" description="Case studies of backend systems, integrations, and automation I've built, with the problem, tradeoffs, and measured results.">
+  <main id="main" class="wrap list-page">
+    <h1>Work</h1>
+    <p class="intro">Case studies: the problem, the tradeoffs, and what changed.</p>
+    {projects.length ? <div class="card-grid">{projects.map((p) => <ProjectCard project={p} />)}</div> : <p class="intro">Case studies are on the way.</p>}
+  </main>
+</Base>
+<style>
+  .list-page { padding-bottom: 88px; }
+  h1 { margin: 24px 0 8px; font-weight: 700; font-size: clamp(36px, 7vw, 56px); line-height: 1.1; }
+  .intro { margin: 0 0 32px; color: var(--muted); font-size: 18px; }
+</style>

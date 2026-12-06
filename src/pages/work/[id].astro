@@ -1,0 +1,71 @@
+---
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { getProjects } from '../../lib';
+
+export async function getStaticPaths() {
+  const projects = await getProjects();
+  return projects.map((project) => ({ params: { id: project.id }, props: { project } }));
+}
+const { project } = Astro.props;
+const d = project.data;
+const { Content } = await render(project);
+---
+<Base title={d.title} description={d.summary} type="article">
+  <main id="main" class="narrow">
+    <a class="back" href="/work/">← All work</a>
+    <article>
+      <header class="head">
+        <div class="chips">
+          <span class="chip chip-accent">{d.domain}</span>
+          {d.aiAssisted && <span class="chip">AI-assisted</span>}
+          <span class="chip">{d.year}</span>
+        </div>
+        <h1>{d.title}</h1>
+        <dl class="facts">
+          <div><dt>Role</dt><dd>{d.role}</dd></div>
+          <div><dt>Stack</dt><dd>{d.stack.join(' · ')}</dd></div>
+          <div><dt>Timeline</dt><dd>{d.timeline}</dd></div>
+        </dl>
+      </header>
+      {d.metrics.length > 0 && (
+        <section class="metrics" aria-label="Results">
+          {d.metrics.map((m) => <div class="metric"><div class="v">{m.value}</div><div class="l">{m.label}</div></div>)}
+        </section>
+      )}
+      <div class="prose cs"><Content /></div>
+      {d.ai && (
+        <section class="ai">
+          <h2>How I used AI</h2>
+          <p>{d.ai.summary}</p>
+          <div class="ai-grid">
+            <div><div class="k">Delegated</div><div>{d.ai.delegated}</div></div>
+            <div><div class="k">I reviewed</div><div>{d.ai.reviewed}</div></div>
+            <div><div class="k">Proof</div><div>{d.ai.proof}</div></div>
+          </div>
+        </section>
+      )}
+    </article>
+    <nav class="page-foot" aria-label="Case study"><a class="muted" href="/">← Back to home</a><a class="accent" href="/#contact">Work with me →</a></nav>
+  </main>
+</Base>
+<style>
+  .head { padding: 24px 0 40px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  h1 { margin: 16px 0 0; font-weight: 700; font-size: clamp(32px, 8.4vw, 56px); line-height: 1.1; }
+  .facts { margin: 28px 0 0; display: flex; flex-wrap: wrap; gap: 20px 48px; font-size: 15px; }
+  .facts dt { color: var(--muted); font-size: 13px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; }
+  .facts dd { margin: 0; }
+  .metrics { display: flex; flex-wrap: wrap; gap: 16px; margin-bottom: 48px; }
+  .metric { flex: 1 1 200px; min-width: 0; padding: 22px; background: var(--card); border: 1px solid var(--border); border-radius: 10px; }
+  .metric .v { font-family: var(--head); font-weight: 700; font-size: 36px; line-height: 1.1; color: var(--accent); }
+  .metric .l { font-size: 15px; color: var(--ink-3); line-height: 1.4; margin-top: 4px; }
+  .cs :global(p) { color: var(--ink-2); }
+  .ai { margin-top: 40px; padding: 32px; background: var(--card); border: 1px solid var(--border); border-radius: 10px; }
+  .ai h2 { margin: 0 0 8px; font-weight: 600; font-size: 30px; color: var(--accent); }
+  .ai > p { margin: 0 0 20px; color: var(--ink-3); font-size: 16px; }
+  .ai-grid { display: flex; flex-wrap: wrap; gap: 12px; font-size: 15px; color: var(--ink-3); }
+  .ai-grid > div { flex: 1 1 180px; min-width: 0; padding: 16px; background: var(--chip); border-radius: 8px; }
+  .k { font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent); }
+  @media (max-width: 600px) { .ai { padding: 24px; } }
+</style>

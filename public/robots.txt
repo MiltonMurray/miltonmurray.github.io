@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://miltonmurray.github.io/sitemap-index.xml

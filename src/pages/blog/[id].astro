@@ -1,0 +1,53 @@
+---
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { getPosts, formatDate, readingMinutes } from '../../lib';
+
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  return posts.map((post, i) => ({
+    params: { id: post.id },
+    props: { post, newer: posts[i - 1], older: posts[i + 1] },
+  }));
+}
+const { post, newer, older } = Astro.props;
+const d = post.data;
+const { Content } = await render(post);
+const minutes = readingMinutes(post.body ?? '');
+---
+<Base title={d.title} description={d.description} type="article" publishedTime={d.pubDate}>
+  <main id="main" class="reading">
+    <a class="back" href="/blog/">← All posts</a>
+    <article>
+      <header class="head">
+        <div class="meta"><span class="chip chip-accent">{d.tag}</span><span><time datetime={d.pubDate.toISOString()}>{formatDate(d.pubDate)}</time> · {minutes} min read</span></div>
+        <h1>{d.title}</h1>
+        <p class="sum">{d.description}</p>
+        <p class="ai">Written by me · AI used for: {d.aiUse}</p>
+      </header>
+      <div class="prose body"><Content /></div>
+    </article>
+    <section class="follow">
+      <div class="fh">Follow along</div>
+      <p>Notes on backend engineering, distributed systems, and agentic AI.</p>
+      <a href="/rss.xml">Subscribe via RSS →</a>
+    </section>
+    <nav class="page-foot" aria-label="More posts">
+      {older ? <a class="muted" href={`/blog/${older.id}/`}>← Previous: {older.data.title}</a> : <span></span>}
+      {newer && <a class="accent" href={`/blog/${newer.id}/`}>Next: {newer.data.title} →</a>}
+    </nav>
+  </main>
+</Base>
+<style>
+  .head { padding: 24px 0 32px; }
+  .meta { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: 13px; color: var(--muted); }
+  h1 { margin: 16px 0 0; font-weight: 700; font-size: clamp(32px, 8.4vw, 54px); line-height: 1.1; }
+  .sum { margin: 20px 0 0; font-size: 21px; line-height: 1.55; color: var(--muted); }
+  .ai { margin: 24px 0 0; padding: 10px 16px; display: inline-block; background: rgba(124, 211, 245, 0.1); color: var(--accent); border-radius: 8px; font-size: 14px; font-weight: 600; line-height: 1.5; }
+  .body { border-top: 1px solid var(--border); padding-top: 32px; }
+  .body :global(h2) { font-size: 32px; }
+  .follow { margin: 48px 0 0; padding: 28px; background: var(--card); border: 1px solid var(--border); border-radius: 10px; font-size: 16px; }
+  .fh { font-family: var(--head); font-weight: 600; font-size: 20px; margin-bottom: 6px; }
+  .follow p { margin: 0 0 14px; color: var(--ink-3); }
+  .follow a { font-weight: 600; color: var(--accent); }
+</style>
