@@ -18,5 +18,26 @@ const props = Astro.props;
     <a class="skip" href="#main">Skip to content</a>
     <Header />
     <slot />
+    <script>
+      // Center in-page sections (About, Contact) in the viewport instead of pinning them to the top edge.
+      function centerOn(hash: string, smooth: boolean) {
+        if (!hash || hash === '#') return false;
+        const el = document.getElementById(decodeURIComponent(hash.slice(1)));
+        if (!el) return false;
+        const fits = el.getBoundingClientRect().height <= window.innerHeight - 48;
+        const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        el.scrollIntoView({ block: fits ? 'center' : 'start', behavior: smooth && !reduce ? 'smooth' : 'auto' });
+        return true;
+      }
+      document.addEventListener('click', (e) => {
+        const a = (e.target as Element).closest('a[href*="#"]') as HTMLAnchorElement | null;
+        if (!a || a.origin !== location.origin || a.pathname !== location.pathname) return;
+        if (centerOn(a.hash, true)) {
+          e.preventDefault();
+          history.pushState(null, '', a.hash);
+        }
+      });
+      window.addEventListener('load', () => centerOn(location.hash, false));
+    </script>
   </body>
 </html>
