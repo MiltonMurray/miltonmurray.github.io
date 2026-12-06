@@ -7,9 +7,9 @@ export const SITE = {
   stack: ['.NET', 'C#', 'SQL Server'],
   aiTool: 'Claude Code',
   email: '',
-  linkedin: '',
+  linkedin: 'https://www.linkedin.com/in/miltonmurray/',
   github: 'https://github.com/MiltonMurray',
-  x: '', // e.g. 'https://x.com/yourhandle'
+  x: 'https://x.com/buildinstealth',
   resume: '', // e.g. '/resume.pdf' after adding public/resume.pdf
   now: '', // one line on what you are building or learning right now
   contactLine:
