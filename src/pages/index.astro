@@ -28,20 +28,20 @@ const posts = (await getPosts()).slice(0, 3);
     </section>
 
     {projects.length > 0 && (
-      <section class="block">
-        <div class="section-head"><h2>Selected work</h2><a href="/work/">All projects →</a></div>
+      <section id="work" class="block reveal">
+        <div class="section-head"><h2>Selected work</h2><a href="/work/">All projects <span class="arrow" aria-hidden="true">→</span></a></div>
         <div class="card-grid">{projects.map((p) => <ProjectCard project={p} />)}</div>
       </section>
     )}
 
     {posts.length > 0 && (
-      <section class="block">
-        <div class="section-head"><h2>Blog</h2><a href="/blog/">All posts →</a></div>
+      <section id="blog" class="block reveal">
+        <div class="section-head"><h2>Blog</h2><a href="/blog/">All posts <span class="arrow" aria-hidden="true">→</span></a></div>
         <div class="card-grid">{posts.map((p) => <PostCard post={p} />)}</div>
       </section>
     )}
 
-    <section id="about" class="about">
+    <section id="about" class="about reveal">
       <div class="about-side">
         <p class="eyebrow">About</p>
         <h2 class="quote">“I’m not interested in simply doing more. I’m interested in becoming capable of more.”</h2>
@@ -64,7 +64,7 @@ const posts = (await getPosts()).slice(0, 3);
     </section>
   </main>
 
-  <div class="wrap"><Contact /></div>
+  <div class="wrap reveal"><Contact /></div>
 </Base>
 
 <style>

@@ -13,6 +13,7 @@ const props = Astro.props;
 <html lang="en">
   <head>
     <BaseHead {...props} />
+    <script is:inline>document.documentElement.classList.add('js');</script>
   </head>
   <body id="top">
     <a class="skip" href="#main">Skip to content</a>
@@ -38,6 +39,13 @@ const props = Astro.props;
         }
       });
       window.addEventListener('load', () => centerOn(location.hash, false));
+
+      // Fade sections in once as they scroll into view.
+      const revealIO = new IntersectionObserver(
+        (entries) => entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); revealIO.unobserve(e.target); } }),
+        { rootMargin: '0px 0px -10% 0px', threshold: 0.08 },
+      );
+      document.querySelectorAll('.reveal').forEach((el) => revealIO.observe(el));
     </script>
   </body>
 </html>

@@ -2,17 +2,46 @@
 import Logo from './Logo.astro';
 const path = Astro.url.pathname;
 const links = [
-  { href: '/work/', label: 'Work' },
-  { href: '/blog/', label: 'Blog' },
-  { href: '/#about', label: 'About' },
+  { href: '/work/', label: 'Work', sec: 'work' },
+  { href: '/blog/', label: 'Blog', sec: 'blog' },
+  { href: '/#about', label: 'About', sec: 'about' },
 ];
 ---
-<header class="site-header">
-  <a class="brand" href="/" aria-label="Milton Murray, home"><Logo /><span>Milton Murray</span></a>
-  <nav aria-label="Main">
-    {links.map((l) => (
-      <a href={l.href} aria-current={path.startsWith(l.href) && l.href !== '/#about' ? 'page' : undefined}>{l.label}</a>
-    ))}
-    <a class="btn btn-sm" href="/#contact">Contact</a>
-  </nav>
+<header class="nav-bar" data-nav>
+  <div class="site-header">
+    <a class="brand" href="/" aria-label="Milton Murray, home"><Logo /><span>Milton Murray</span></a>
+    <nav aria-label="Main">
+      {links.map((l) => (
+        <a class="nav-link" href={l.href} data-sec={l.sec} aria-current={path.startsWith(l.href) && l.sec !== 'about' ? 'page' : undefined}>{l.label}</a>
+      ))}
+      <a class="btn btn-sm" href="/#contact">Contact</a>
+    </nav>
+  </div>
 </header>
+
+<script>
+  // Frosted state once the page scrolls, and on the home page underline the nav item for the section in view.
+  const bar = document.querySelector<HTMLElement>('[data-nav]');
+  const onScroll = () => bar?.classList.toggle('scrolled', window.scrollY > 8);
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
+
+  const links = document.querySelectorAll<HTMLAnchorElement>('.nav-link[data-sec]');
+  const sections = Array.from(links)
+    .map((a) => document.getElementById(a.dataset.sec ?? ''))
+    .filter((el): el is HTMLElement => !!el);
+  if (sections.length) {
+    const visible = new Map<string, number>();
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((e) => visible.set(e.target.id, e.isIntersecting ? e.intersectionRatio : 0));
+        let best = '';
+        let top = 0;
+        visible.forEach((ratio, id) => { if (ratio > top) { top = ratio; best = id; } });
+        links.forEach((a) => a.classList.toggle('is-active', a.dataset.sec === best));
+      },
+      { rootMargin: '-35% 0px -45% 0px', threshold: [0, 0.25, 0.5, 0.75, 1] },
+    );
+    sections.forEach((s) => io.observe(s));
+  }
+</script>
