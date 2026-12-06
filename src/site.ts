@@ -14,6 +14,6 @@ export const SITE = {
   resume: '', // e.g. '/resume.pdf' after adding public/resume.pdf
   now: '', // one line on what you are building or learning right now
   contactLine:
-    "I'm always interested in meaningful engineering conversations, challenging problems, and opportunities to build something valuable.",
+    "I'm interested in connecting with other engineers, exchanging ideas, and exploring opportunities to solve challenging problems.",
   availability: 'Open to senior engineering opportunities',
 };

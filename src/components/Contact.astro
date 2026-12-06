@@ -26,7 +26,7 @@ const socials = [
     <ul class="icons" aria-label="Elsewhere">
       {socials.map((s) => (
         <li>
-          <a href={s.href} aria-label={s.label} title={s.label} rel={s.kind === 'rss' ? undefined : 'me noopener'} target={s.kind === 'rss' ? undefined : '_blank'}>
+          <a href={s.href} aria-label={s.label} data-tip={s.label} rel={s.kind === 'rss' ? undefined : 'me noopener'} target={s.kind === 'rss' ? undefined : '_blank'}>
             {s.kind === 'brand' && <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d={s.path} /></svg>}
             {s.kind === 'linkedin' && (
               <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="1.5" y="1.5" width="21" height="21" rx="4" fill="currentColor" /><text x="12" y="17.2" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="13" fill="#0C121C">in</text></svg>
@@ -52,13 +52,15 @@ const socials = [
   .eyebrow { margin: 0 0 14px; font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); }
   h2 { margin: 0; font-weight: 700; font-size: clamp(32px, 1.4rem + 1.6vw, 52px); line-height: 1.1; }
   .line { margin: 16px 0 0; max-width: 52ch; color: var(--ink-3); font-size: clamp(17px, 0.95rem + 0.3vw, 19px); line-height: 1.65; }
-  .avail { margin: 18px 0 0; display: flex; align-items: center; gap: 10px; font-size: 15px; color: var(--ink-2); }
+  .avail { margin: 18px 0 0; display: flex; align-items: center; gap: 10px; font-size: 15px; font-weight: 500; color: var(--ink); }
   .dot { flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--amber); box-shadow: 0 0 0 4px rgba(240, 166, 75, 0.15); }
   .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 20px 28px; }
   .email { display: inline-flex; align-items: center; gap: 10px; }
   .icons { margin: 0; padding: 0; list-style: none; display: flex; gap: 12px; }
-  .icons a { display: grid; place-items: center; width: 52px; height: 52px; border: 1px solid var(--border); border-radius: 12px; color: var(--ink-2); background: var(--chip); transition: color 0.15s, border-color 0.15s, transform 0.15s; }
-  .icons a:hover { color: var(--accent); border-color: var(--accent); transform: translateY(-2px); }
+  .icons a { position: relative; display: grid; place-items: center; width: 52px; height: 52px; border: 1px solid var(--border); border-radius: 12px; color: var(--ink-2); background: var(--chip); transition: color 0.15s, border-color 0.15s, background 0.15s, transform 0.15s; }
+  .icons a:hover, .icons a:focus-visible { color: var(--accent); border-color: var(--accent); background: rgba(124, 211, 245, 0.08); transform: translateY(-2px); text-decoration: none; }
+  .icons a::after { content: attr(data-tip); position: absolute; bottom: calc(100% + 10px); left: 50%; transform: translate(-50%, 4px); padding: 5px 10px; background: var(--ink); color: var(--bg); font-size: 12px; font-weight: 600; white-space: nowrap; border-radius: 6px; opacity: 0; pointer-events: none; transition: opacity 0.15s, transform 0.15s; }
+  .icons a:hover::after, .icons a:focus-visible::after { opacity: 1; transform: translate(-50%, 0); }
   .site-footer { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px; margin-top: clamp(48px, 5vw, 80px); padding: 28px 0 40px; border-top: 1px solid var(--border); }
   .copy { margin: 0; font-size: 15px; color: var(--ink-3); }
   .tag { margin: 4px 0 0; font-size: 13px; color: var(--muted); }
@@ -67,5 +69,5 @@ const socials = [
     .contact { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
     .actions { justify-content: flex-end; }
   }
-  @media (prefers-reduced-motion: reduce) { .icons a { transition: none; } .icons a:hover { transform: none; } }
+  @media (prefers-reduced-motion: reduce) { .icons a, .icons a::after { transition: none; } .icons a:hover, .icons a:focus-visible { transform: none; } }
 </style>
