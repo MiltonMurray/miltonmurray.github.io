@@ -2,7 +2,7 @@
 import Base from '../layouts/Base.astro';
 import HeatField from '../components/HeatField.astro';
 import ProjectCard from '../components/ProjectCard.astro';
-import PostRow from '../components/PostRow.astro';
+import PostCard from '../components/PostCard.astro';
 import { SITE } from '../site';
 import { getPosts, getProjects } from '../lib';
 const projects = (await getProjects()).slice(0, 3);
@@ -34,27 +34,34 @@ const posts = (await getPosts()).slice(0, 3);
       </section>
     )}
 
-    <div class="duo">
     {posts.length > 0 && (
-      <section class="blog-col">
-        <div class="section-head" style="margin-bottom:8px"><h2>Blog</h2><a href="/blog/">All posts →</a></div>
-        <div>{posts.map((p) => <PostRow post={p} />)}</div>
+      <section class="block">
+        <div class="section-head"><h2>Blog</h2><a href="/blog/">All posts →</a></div>
+        <div class="card-grid">{posts.map((p) => <PostCard post={p} />)}</div>
       </section>
     )}
 
     <section id="about" class="about">
-      <h2>About</h2>
-      <div>
-        <p>I'm Milton Murray, a Philadelphia-based software engineer with over 7 years of professional experience building backend systems, enterprise integrations, and automation solutions.</p>
-        <p>I enjoy solving problems where technology, business operations, and complexity intersect. Throughout my career, I've taken ownership of critical integrations, automated manual processes, improved system reliability, and built solutions that deliver measurable business value.</p>
-        <p>I approach engineering with a simple philosophy: technology should multiply our capabilities, not our workload. That philosophy drives my growing interest in distributed systems, software architecture, and agentic AI.</p>
-        <p>I'm currently exploring how intelligent agents and automated engineering workflows can transform the way we design, build, and operate software while maintaining the reliability, accountability, and engineering discipline that production systems demand.</p>
-        <p>This website is where I document that journey, share what I learn, and showcase what I build.</p>
+      <div class="about-side">
+        <p class="eyebrow">About</p>
+        <h2 class="quote">“Technology should multiply our capabilities, not our workload.”</h2>
+        <dl class="facts">
+          <div><dt>Based in</dt><dd>Philadelphia, PA</dd></div>
+          <div><dt>Experience</dt><dd>7+ years</dd></div>
+          <div><dt>Focus</dt><dd>Distributed Systems · Software Architecture · Agentic Engineering</dd></div>
+          <div><dt>Core stack</dt><dd>{SITE.stack.join(' · ')}</dd></div>
+        </dl>
+      </div>
+      <div class="about-body">
+        <p class="lead">I'm Milton Murray, a Philadelphia-based software engineer with seven years of experience building backend systems, enterprise integrations, and automation solutions.</p>
+        <p>My work sits at the intersection of engineering and business operations. I've taken ownership of critical production systems, integrated complex enterprise platforms, transformed manual workflows into reliable automated processes, and delivered solutions that create measurable business value.</p>
+        <p>I approach engineering beyond the implementation level. I'm interested in how systems scale, how architectural decisions shape business outcomes, and how thoughtful automation can eliminate operational complexity.</p>
+        <p>My current focus is on distributed systems, software architecture, and agentic engineering. I'm particularly interested in applying intelligent agents throughout the software development lifecycle while maintaining engineering rigor, reliability, and accountability.</p>
+        <p>This website is a living record of my work, ideas, experiments, and evolution as an engineer.</p>
         {SITE.now && <div class="now"><div class="now-k">Now</div><p>{SITE.now}</p></div>}
         {SITE.resume && <a class="resume" href={SITE.resume}>Download resume (PDF) →</a>}
       </div>
     </section>
-    </div>
   </main>
 
   <footer id="contact" class="wrap contact-wrap">
@@ -81,10 +88,21 @@ const posts = (await getPosts()).slice(0, 3);
   .pills { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 8px; font-size: 14px; font-weight: 600; }
   .ctas { margin-top: 32px; display: flex; flex-wrap: wrap; gap: 12px; }
   .block { padding-top: clamp(64px, 7vw, 120px); }
-  .duo { display: grid; grid-template-columns: 1fr; gap: clamp(64px, 6vw, 112px); padding: clamp(64px, 7vw, 120px) 0; align-items: start; }
-  .about h2 { margin: 0 0 24px; font-weight: 700; font-size: clamp(28px, 1.4rem + 1vw, 40px); }
-  .about p { margin: 0 0 16px; max-width: var(--measure); }
-  .about p:last-of-type { margin-bottom: 24px; }
+  .about { margin: clamp(64px, 7vw, 120px) 0; padding: clamp(32px, 4vw, 72px); display: grid; grid-template-columns: 1fr; gap: clamp(32px, 4vw, 80px); background: var(--card); border: 1px solid var(--border); border-radius: 12px; }
+  .eyebrow { margin: 0 0 16px; font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); }
+  .quote { margin: 0; font-weight: 700; font-size: clamp(28px, 1.2rem + 1.6vw, 44px); line-height: 1.15; }
+  .facts { margin: 32px 0 0; display: grid; gap: 0; border-top: 1px solid var(--border); }
+  .facts div { display: grid; grid-template-columns: 110px 1fr; gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--border); font-size: 15px; }
+  .facts dt { color: var(--muted); font-weight: 600; }
+  .facts dd { margin: 0; }
+  .about-body p { margin: 0 0 22px; max-width: var(--measure); color: var(--ink); font-size: clamp(17px, 0.95rem + 0.3vw, 19px); line-height: 1.7; }
+  .about-body .lead { font-size: clamp(20px, 1.05rem + 0.5vw, 24px); line-height: 1.5; color: #EEF4FA; margin-bottom: 26px; }
+  .about-body p:last-of-type { margin-bottom: 0; }
+  .about-body .now { margin-top: 24px; }
+  @media (min-width: 1000px) {
+    .about { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+    .about-side { position: sticky; top: 32px; align-self: start; }
+  }
   .now { padding: 20px 24px; background: rgba(240, 166, 75, 0.08); border: 1px solid rgba(240, 166, 75, 0.3); border-radius: 10px; margin-bottom: 24px; max-width: var(--measure); }
   .now-k { font-size: 13px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--amber); }
   .now p { margin: 4px 0 0; font-size: 16px; }
@@ -96,6 +114,5 @@ const posts = (await getPosts()).slice(0, 3);
   .links { margin-top: 28px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px; font-weight: 600; font-size: 16px; }
   @media (min-width: 1100px) {
     .hero-text { max-width: 62%; }
-    .duo { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
   }
 </style>
