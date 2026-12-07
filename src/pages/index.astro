@@ -58,7 +58,6 @@ const posts = (await getPosts()).slice(0, 3);
         <p>I approach engineering beyond the implementation level. I'm interested in how systems scale, how architectural decisions shape business outcomes, and how thoughtful automation can eliminate operational complexity.</p>
         <p>My current focus is on distributed systems, software architecture, and agentic engineering. I'm particularly interested in applying intelligent agents throughout the software development lifecycle while maintaining engineering rigor, reliability, and accountability.</p>
         <p>This is where I document what I build, what I learn, and how my thinking evolves as an engineer.</p>
-        {SITE.now && <div class="now"><div class="now-k">Now</div><p>{SITE.now}</p></div>}
         {SITE.resume && <a class="resume" href={SITE.resume}>Download resume (PDF) →</a>}
       </div>
     </section>
@@ -87,13 +86,9 @@ const posts = (await getPosts()).slice(0, 3);
   .about-body p { margin: 0 0 22px; max-width: var(--measure); color: var(--ink-3); font-size: clamp(17px, 0.95rem + 0.3vw, 19px); line-height: 1.7; }
   .about-body .lead { font-size: clamp(20px, 1.05rem + 0.5vw, 24px); line-height: 1.5; color: #EEF4FA; margin-bottom: 26px; }
   .about-body p:last-of-type { margin-bottom: 0; }
-  .about-body .now { margin-top: 24px; }
   @media (min-width: 1000px) {
     .about { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
   }
-  .now { padding: 20px 24px; background: rgba(240, 166, 75, 0.08); border: 1px solid rgba(240, 166, 75, 0.3); border-radius: 10px; margin-bottom: 24px; max-width: var(--measure); }
-  .now-k { font-size: 13px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--amber); }
-  .now p { margin: 4px 0 0; font-size: 16px; }
   .resume { font-weight: 600; font-size: 15px; color: var(--accent); }
   @media (min-width: 1100px) {
     .hero-text { max-width: 62%; }

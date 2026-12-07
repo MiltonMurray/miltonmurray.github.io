@@ -1,0 +1,84 @@
+# Pages CMS configuration: https://pagescms.org/docs/configuration/
+# Edit content at https://app.pagescms.org. Every save is a commit to main, which redeploys the site.
+media:
+  input: public/uploads
+  output: /uploads
+
+content:
+  - name: blog
+    label: Blog posts
+    type: collection
+    path: src/content/blog
+    filename: "{primary}.md"
+    view:
+      fields: [title, pubDate, tag, draft]
+      primary: title
+      default:
+        sort: pubDate
+        order: desc
+    fields:
+      - { name: title, label: Title, type: string, required: true }
+      - { name: description, label: Summary, type: text, required: true, description: "One sentence: the question the post answers. Also used for search results." }
+      - { name: pubDate, label: Published, type: date, required: true }
+      - { name: updatedDate, label: Updated, type: date }
+      - { name: tag, label: Tag, type: string, required: true, description: "e.g. System Design, Backend, Agentic Engineering" }
+      - { name: aiUse, label: AI used for, type: string, default: none, description: "Shown on the post, e.g. research, editing, none" }
+      - { name: draft, label: Draft (hide from site), type: boolean, default: false }
+      - { name: body, label: Post, type: rich-text }
+
+  - name: work
+    label: Case studies
+    type: collection
+    path: src/content/work
+    filename: "{primary}.md"
+    view:
+      fields: [title, domain, year, order, draft]
+      primary: title
+      default:
+        sort: order
+        order: asc
+    fields:
+      - { name: title, label: Title, type: string, required: true, description: "What changed, in one line" }
+      - { name: summary, label: Summary, type: text, required: true, description: "One sentence: the problem you solved and a measurable result" }
+      - { name: domain, label: Domain, type: string, required: true }
+      - { name: year, label: Year, type: string, required: true }
+      - { name: role, label: Role, type: string, required: true }
+      - { name: stack, label: Stack, type: string, list: true }
+      - { name: timeline, label: Timeline, type: string, required: true }
+      - { name: aiAssisted, label: AI-assisted, type: boolean, default: true }
+      - { name: order, label: Order on site, type: number, default: 100, description: "Lower numbers show first" }
+      - name: metrics
+        label: Results
+        type: object
+        list: { max: 3 }
+        fields:
+          - { name: value, label: Number, type: string, description: "e.g. 40%, 3x, 12" }
+          - { name: label, label: What it measures, type: string }
+      - name: ai
+        label: How I used AI
+        type: object
+        fields:
+          - { name: summary, label: Summary, type: text }
+          - { name: delegated, label: Delegated, type: string }
+          - { name: reviewed, label: I reviewed, type: string }
+          - { name: proof, label: Proof, type: string }
+      - { name: draft, label: Draft (hide from site), type: boolean, default: false }
+      - { name: body, label: Case study, type: rich-text }
+
+  - name: settings
+    label: Site settings
+    type: file
+    path: src/data/site.json
+    fields:
+      - { name: name, label: Name, type: string, required: true }
+      - { name: title, label: Browser and search title, type: string, required: true }
+      - { name: description, label: Search description, type: text, required: true }
+      - { name: stack, label: Stack badges (hero), type: string, list: true }
+      - { name: aiTool, label: AI tool badge (hero), type: string }
+      - { name: availability, label: Availability line (contact), type: string, description: "Leave empty to hide" }
+      - { name: contactLine, label: Contact description, type: text }
+      - { name: linkedin, label: LinkedIn URL, type: string }
+      - { name: github, label: GitHub URL, type: string }
+      - { name: x, label: X URL, type: string }
+      - { name: resume, label: Resume PDF, type: file, description: "Upload your resume PDF. The header Resume button opens it, and a download link appears in About." }
+      - { name: emailEncoded, label: Email (encoded), type: string, hidden: true }
