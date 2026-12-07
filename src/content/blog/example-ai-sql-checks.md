@@ -4,6 +4,8 @@ description: "AI agents write SQL fast. Here are the five checks I run before an
 pubDate: 2026-12-01
 tag: "Agentic Engineering"
 aiUse: "outlining and editing"
+cover: "/uploads/example-ai-sql-checks-cover.png"
+coverAlt: "A SQL query marked as an agent draft beside a five-item review checklist"
 draft: false
 ---
 

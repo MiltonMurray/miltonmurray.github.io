@@ -22,6 +22,8 @@ content:
       - { name: pubDate, label: Published, type: date, required: true }
       - { name: updatedDate, label: Updated, type: date }
       - { name: tag, label: Tag, type: string, required: true, description: "e.g. System Design, Backend, Agentic Engineering" }
+      - { name: cover, label: Cover image, type: image, description: "Optional. Shown at the top of the post, on its card, and as the LinkedIn/X preview. Best size: 1200 × 630." }
+      - { name: coverAlt, label: Cover image description, type: string, description: "Short description of the image for screen readers. Leave empty if it's decorative." }
       - { name: aiUse, label: AI used for, type: string, description: "Optional. Shown as a small note at the end of the post, e.g. outlining and editing. Leave empty to hide." }
       - { name: draft, label: Draft (hide from site), type: boolean, default: false }
       - { name: body, label: Post, type: rich-text }

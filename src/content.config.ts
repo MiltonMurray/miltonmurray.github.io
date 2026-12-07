@@ -11,6 +11,8 @@ const blog = defineCollection({
     updatedDate: z.coerce.date().optional(),
     tag: z.string(),
     aiUse: z.string().default(''),
+    cover: z.string().optional(),
+    coverAlt: z.string().default(''),
     draft: z.boolean().default(false),
   }),
 });

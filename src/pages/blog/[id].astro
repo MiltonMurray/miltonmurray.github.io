@@ -15,7 +15,7 @@ const d = post.data;
 const { Content } = await render(post);
 const minutes = readingMinutes(post.body ?? '');
 ---
-<Base title={d.title} description={d.description} type="article" publishedTime={d.pubDate}>
+<Base title={d.title} description={d.description} type="article" publishedTime={d.pubDate} image={d.cover}>
   <main id="main" class="reading">
     <a class="back" href="/blog/">← All posts</a>
     <article>
@@ -24,6 +24,7 @@ const minutes = readingMinutes(post.body ?? '');
         <h1>{d.title}</h1>
         <p class="sum">{d.description}</p>
       </header>
+      {d.cover && <img class="cover" src={d.cover} alt={d.coverAlt} width="1200" height="630" />}
       <div class="prose body"><Content /></div>
       {d.aiUse && d.aiUse.toLowerCase() !== 'none' && <p class="ai-note">Written by me. AI used for {d.aiUse}.</p>}
     </article>
@@ -44,6 +45,7 @@ const minutes = readingMinutes(post.body ?? '');
   h1 { margin: 16px 0 0; font-weight: 700; font-size: clamp(32px, 8.4vw, 54px); line-height: 1.1; }
   .sum { margin: 20px 0 0; font-size: 21px; line-height: 1.55; color: var(--muted); }
   .ai-note { margin: 40px 0 0; padding-top: 20px; border-top: 1px solid var(--border); font-size: 14px; color: var(--muted); font-style: italic; }
+  .cover { display: block; width: 100%; height: auto; aspect-ratio: 1200 / 630; object-fit: cover; margin: 0 0 32px; border: 1px solid var(--border); border-radius: 12px; }
   .body { border-top: 1px solid var(--border); padding-top: 32px; }
   .body :global(h2) { font-size: 32px; }
   .follow { margin: 48px 0 0; padding: 28px; background: var(--card); border: 1px solid var(--border); border-radius: 10px; font-size: 16px; }
