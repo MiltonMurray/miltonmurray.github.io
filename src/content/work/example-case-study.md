@@ -23,7 +23,7 @@ ai:
   delegated: "[Task]"
   reviewed: "[What I checked]"
   proof: "[Tests or benchmarks]"
-draft: true
+draft: false
 ---
 ## The problem
 
