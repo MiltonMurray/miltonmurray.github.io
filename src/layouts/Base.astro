@@ -46,6 +46,35 @@ const props = Astro.props;
         { rootMargin: '0px 0px -10% 0px', threshold: 0.08 },
       );
       document.querySelectorAll('.reveal').forEach((el) => revealIO.observe(el));
+
+      // Code blocks in posts and case studies: language label and a copy button.
+      const LANGS: Record<string, string> = { csharp: 'C#', cs: 'C#', sql: 'SQL', tsql: 'T-SQL', js: 'JavaScript', javascript: 'JavaScript', ts: 'TypeScript', typescript: 'TypeScript', json: 'JSON', yaml: 'YAML', yml: 'YAML', bash: 'Bash', sh: 'Shell', powershell: 'PowerShell', ps1: 'PowerShell', html: 'HTML', css: 'CSS', xml: 'XML', python: 'Python', py: 'Python' };
+      document.querySelectorAll<HTMLPreElement>('.prose pre').forEach((pre) => {
+        const lang = pre.dataset.language ?? '';
+        const wrap = document.createElement('div');
+        wrap.className = 'code-block';
+        const bar = document.createElement('div');
+        bar.className = 'code-bar';
+        const label = document.createElement('span');
+        label.textContent = lang && lang !== 'plaintext' ? LANGS[lang] ?? lang.toUpperCase() : 'Code';
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'code-copy';
+        btn.textContent = 'Copy';
+        btn.setAttribute('aria-label', 'Copy code to clipboard');
+        btn.addEventListener('click', async () => {
+          try {
+            await navigator.clipboard.writeText(pre.innerText.replace(/\n$/, ''));
+            btn.textContent = 'Copied';
+          } catch {
+            btn.textContent = 'Press Ctrl+C';
+          }
+          setTimeout(() => (btn.textContent = 'Copy'), 1800);
+        });
+        bar.append(label, btn);
+        pre.replaceWith(wrap);
+        wrap.append(bar, pre);
+      });
     </script>
   </body>
 </html>

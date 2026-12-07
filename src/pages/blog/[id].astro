@@ -23,9 +23,9 @@ const minutes = readingMinutes(post.body ?? '');
         <div class="meta"><span class="chip chip-accent">{d.tag}</span><span><time datetime={d.pubDate.toISOString()}>{formatDate(d.pubDate)}</time> · {minutes} min read</span></div>
         <h1>{d.title}</h1>
         <p class="sum">{d.description}</p>
-        <p class="ai">Written by me · AI used for: {d.aiUse}</p>
       </header>
       <div class="prose body"><Content /></div>
+      {d.aiUse && d.aiUse.toLowerCase() !== 'none' && <p class="ai-note">Written by me. AI used for {d.aiUse}.</p>}
     </article>
     <section class="follow">
       <div class="fh">Follow along</div>
@@ -43,7 +43,7 @@ const minutes = readingMinutes(post.body ?? '');
   .meta { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: 13px; color: var(--muted); }
   h1 { margin: 16px 0 0; font-weight: 700; font-size: clamp(32px, 8.4vw, 54px); line-height: 1.1; }
   .sum { margin: 20px 0 0; font-size: 21px; line-height: 1.55; color: var(--muted); }
-  .ai { margin: 24px 0 0; padding: 10px 16px; display: inline-block; background: rgba(124, 211, 245, 0.1); color: var(--accent); border-radius: 8px; font-size: 14px; font-weight: 600; line-height: 1.5; }
+  .ai-note { margin: 40px 0 0; padding-top: 20px; border-top: 1px solid var(--border); font-size: 14px; color: var(--muted); font-style: italic; }
   .body { border-top: 1px solid var(--border); padding-top: 32px; }
   .body :global(h2) { font-size: 32px; }
   .follow { margin: 48px 0 0; padding: 28px; background: var(--card); border: 1px solid var(--border); border-radius: 10px; font-size: 16px; }

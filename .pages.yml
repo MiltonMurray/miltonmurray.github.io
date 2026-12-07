@@ -22,7 +22,7 @@ content:
       - { name: pubDate, label: Published, type: date, required: true }
       - { name: updatedDate, label: Updated, type: date }
       - { name: tag, label: Tag, type: string, required: true, description: "e.g. System Design, Backend, Agentic Engineering" }
-      - { name: aiUse, label: AI used for, type: string, default: none, description: "Shown on the post, e.g. research, editing, none" }
+      - { name: aiUse, label: AI used for, type: string, description: "Optional. Shown as a small note at the end of the post, e.g. outlining and editing. Leave empty to hide." }
       - { name: draft, label: Draft (hide from site), type: boolean, default: false }
       - { name: body, label: Post, type: rich-text }
 
@@ -47,6 +47,8 @@ content:
       - { name: timeline, label: Timeline, type: string, required: true }
       - { name: aiAssisted, label: AI-assisted, type: boolean, default: true }
       - { name: order, label: Order on site, type: number, default: 100, description: "Lower numbers show first" }
+      - { name: diagram, label: Architecture diagram, type: image, description: "Optional. Shown above the write-up" }
+      - { name: diagramCaption, label: Diagram caption, type: string, description: "Also used as the image description for screen readers" }
       - name: metrics
         label: Results
         type: object
@@ -57,6 +59,7 @@ content:
       - name: ai
         label: How I used AI
         type: object
+        description: "Optional. Fill in only when AI played a meaningful role; leave empty to hide the box."
         fields:
           - { name: summary, label: Summary, type: text }
           - { name: delegated, label: Delegated, type: string }

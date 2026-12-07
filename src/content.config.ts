@@ -10,7 +10,7 @@ const blog = defineCollection({
     pubDate: z.coerce.date(),
     updatedDate: z.coerce.date().optional(),
     tag: z.string(),
-    aiUse: z.string().default('none'),
+    aiUse: z.string().default(''),
     draft: z.boolean().default(false),
   }),
 });
@@ -28,8 +28,10 @@ const work = defineCollection({
     aiAssisted: z.boolean().default(true),
     metrics: z.array(z.object({ value: z.string(), label: z.string() })).default([]),
     ai: z
-      .object({ summary: z.string(), delegated: z.string(), reviewed: z.string(), proof: z.string() })
+      .object({ summary: z.string().default(''), delegated: z.string().default(''), reviewed: z.string().default(''), proof: z.string().default('') })
       .optional(),
+    diagram: z.string().optional(),
+    diagramCaption: z.string().optional(),
     order: z.number().default(100),
     draft: z.boolean().default(false),
   }),
