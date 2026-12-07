@@ -39,7 +39,7 @@ content:
         order: asc
     fields:
       - { name: title, label: Title, type: string, required: true, description: "What changed, in one line" }
-      - { name: summary, label: Summary, type: text, required: true, description: "One sentence: the problem you solved and a measurable result" }
+      - { name: summary, label: Summary, type: text, required: true, description: "One sentence: what you built and a measurable result" }
       - { name: domain, label: Domain, type: string, required: true }
       - { name: year, label: Year, type: string, required: true }
       - { name: role, label: Role, type: string, required: true }

@@ -1,6 +1,6 @@
 ---
 title: "[PROJECT NAME: what changed, in one line]"
-summary: "[One sentence: the problem you solved and a measurable result.]"
+summary: "[One sentence: what you built and a measurable result.]"
 domain: "[DOMAIN]"
 year: "[YEAR]"
 role: "[Your role and ownership]"
@@ -25,9 +25,9 @@ ai:
   proof: "[Tests or benchmarks]"
 draft: false
 ---
-## The problem
+## The goal
 
-[What was broken or missing, who it affected, and why it mattered to the business.]
+[What the business needed, who it served, and why it mattered.]
 
 ## My role
 
