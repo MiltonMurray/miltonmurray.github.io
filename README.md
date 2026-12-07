@@ -13,7 +13,7 @@ npm run build    # outputs to dist/
 ## Edit content
 
 - Edit posts, case studies and site settings at https://app.pagescms.org (configured by `.pages.yml`).
-- Site settings live in `src/data/site.json`. Empty values are hidden.
+- Editable text lives in `src/data/` (hero, about, connect, site). Empty values are hidden.
 - Blog posts: add a Markdown file to `src/content/blog/`. The file name becomes the URL slug.
 - Case studies: add a Markdown file to `src/content/work/`.
 - Set `draft: true` in a file's frontmatter to keep it off the site.

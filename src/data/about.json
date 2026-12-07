@@ -1,0 +1,28 @@
+{
+  "quote": "I’m not interested in simply doing more. I’m interested in becoming capable of more.",
+  "facts": [
+    {
+      "label": "Based in",
+      "value": "Philadelphia, PA"
+    },
+    {
+      "label": "Experience",
+      "value": "7+ years"
+    },
+    {
+      "label": "Focus",
+      "value": "Distributed Systems · Software Architecture · Agentic Engineering"
+    },
+    {
+      "label": "Primary stack",
+      "value": ".NET · C# · SQL Server"
+    }
+  ],
+  "paragraphs": [
+    "I'm Milton Murray, a Philadelphia-based software engineer with 7+ years of experience building backend systems, enterprise integrations, and automation solutions.",
+    "My experience spans e-commerce, enterprise integrations, identity lifecycle management, and business process automation. I've taken ownership of critical production systems, built solutions that reduce hours of manual processing to minutes, connected complex business platforms, and improved the reliability of production workflows.",
+    "I approach engineering beyond the implementation level. I'm interested in how systems scale, how architectural decisions shape business outcomes, and how thoughtful automation can eliminate operational complexity.",
+    "My current focus is on distributed systems, software architecture, and agentic engineering. I'm particularly interested in applying intelligent agents throughout the software development lifecycle while maintaining engineering rigor, reliability, and accountability.",
+    "This is where I document what I build, what I learn, and how my thinking evolves as an engineer."
+  ]
+}

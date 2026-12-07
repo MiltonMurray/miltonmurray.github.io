@@ -4,7 +4,7 @@ import HeatField from '../components/HeatField.astro';
 import Contact from '../components/Contact.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import PostCard from '../components/PostCard.astro';
-import { SITE } from '../site';
+import { SITE, HERO, ABOUT } from '../site';
 import { getPosts, getProjects } from '../lib';
 const projects = (await getProjects()).slice(0, 3);
 const posts = (await getPosts()).slice(0, 3);
@@ -14,11 +14,10 @@ const posts = (await getPosts()).slice(0, 3);
     <section class="hero">
       <HeatField />
       <div class="hero-text">
-      <h1>I build reliable systems and engineer <span class="hl">intelligent automation</span>.</h1>
-      <p class="lede">Backend software engineer with 7+ years of experience building production systems, solving complex business problems, and applying intelligent automation. My focus is distributed systems, software architecture, and agentic engineering.</p>
+      <h1>{HERO.headline} <span class="hl">{HERO.highlight}</span>.</h1>
+      <p class="lede">{HERO.subheading}</p>
       <div class="pills">
-        {SITE.stack.map((s) => <span class="pill">{s}</span>)}
-        {SITE.aiTool && <span class="pill">{SITE.aiTool}</span>}
+        {HERO.badges.map((b) => <span class="pill">{b}</span>)}
       </div>
       <div class="ctas">
         <a class="btn" href="/work/">See my work</a>
@@ -44,20 +43,13 @@ const posts = (await getPosts()).slice(0, 3);
     <section id="about" class="about reveal">
       <div class="about-side">
         <p class="eyebrow">About</p>
-        <h2 class="quote"><span class="qm" aria-hidden="true">“</span>I’m not interested in simply doing more. I’m interested in becoming capable of more.</h2>
+        <h2 class="quote"><span class="qm" aria-hidden="true">“</span>{ABOUT.quote}</h2>
         <dl class="facts">
-          <div><dt>Based in</dt><dd>Philadelphia, PA</dd></div>
-          <div><dt>Experience</dt><dd>7+ years</dd></div>
-          <div><dt>Focus</dt><dd>Distributed Systems · Software Architecture · Agentic Engineering</dd></div>
-          <div><dt>Primary stack</dt><dd>{SITE.stack.join(' · ')}</dd></div>
+          {ABOUT.facts.map((f) => <div><dt>{f.label}</dt><dd>{f.value}</dd></div>)}
         </dl>
       </div>
       <div class="about-body">
-        <p class="lead">I'm Milton Murray, a Philadelphia-based software engineer with 7+ years of experience building backend systems, enterprise integrations, and automation solutions.</p>
-        <p>My experience spans e-commerce, enterprise integrations, identity lifecycle management, and business process automation. I've taken ownership of critical production systems, built solutions that reduce hours of manual processing to minutes, connected complex business platforms, and improved the reliability of production workflows.</p>
-        <p>I approach engineering beyond the implementation level. I'm interested in how systems scale, how architectural decisions shape business outcomes, and how thoughtful automation can eliminate operational complexity.</p>
-        <p>My current focus is on distributed systems, software architecture, and agentic engineering. I'm particularly interested in applying intelligent agents throughout the software development lifecycle while maintaining engineering rigor, reliability, and accountability.</p>
-        <p>This is where I document what I build, what I learn, and how my thinking evolves as an engineer.</p>
+        {ABOUT.paragraphs.map((t, i) => <p class={i === 0 ? 'lead' : undefined}>{t}</p>)}
         {SITE.resume && <a class="resume" href={SITE.resume}>Download resume (PDF) →</a>}
       </div>
     </section>

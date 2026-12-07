@@ -2,17 +2,5 @@
   "name": "Milton Murray",
   "title": "Milton Murray · Backend software engineer",
   "description": "Backend software engineer with 7+ years of experience building reliable systems, enterprise integrations, and intelligent automation.",
-  "stack": [
-    ".NET",
-    "C#",
-    "SQL Server"
-  ],
-  "aiTool": "Claude Code",
-  "emailEncoded": "ZW0ubXBAeWFycnVtbm90bGlt",
-  "linkedin": "https://www.linkedin.com/in/miltonmurray/",
-  "github": "https://github.com/MiltonMurray",
-  "x": "https://x.com/buildinstealth",
-  "resume": "",
-  "contactLine": "I'm always open to conversations about engineering, emerging technology, and opportunities to build something meaningful together.",
-  "availability": "Open to engineering opportunities · Remote preferred"
+  "resume": ""
 }

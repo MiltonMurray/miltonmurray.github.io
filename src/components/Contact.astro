@@ -1,11 +1,11 @@
 ---
 import { siGithub, siX } from 'simple-icons';
-import { SITE } from '../site';
+import { SITE, CONNECT } from '../site';
 
 const socials = [
-  SITE.linkedin && { label: 'LinkedIn', href: SITE.linkedin, kind: 'linkedin' },
-  SITE.github && { label: 'GitHub', href: SITE.github, kind: 'brand', path: siGithub.path },
-  SITE.x && { label: 'X', href: SITE.x, kind: 'brand', path: siX.path },
+  CONNECT.linkedin && { label: 'LinkedIn', href: CONNECT.linkedin, kind: 'linkedin' },
+  CONNECT.github && { label: 'GitHub', href: CONNECT.github, kind: 'brand', path: siGithub.path },
+  CONNECT.x && { label: 'X', href: CONNECT.x, kind: 'brand', path: siX.path },
   { label: 'RSS feed', href: '/rss.xml', kind: 'rss' },
 ].filter(Boolean) as { label: string; href: string; kind: string; path?: string }[];
 ---
@@ -13,12 +13,12 @@ const socials = [
   <div class="intro">
     <p class="eyebrow">Connect</p>
     <h2 id="contact-h">Let's connect.</h2>
-    {SITE.contactLine && <p class="line">{SITE.contactLine}</p>}
-    {SITE.availability && <p class="avail"><span class="dot" aria-hidden="true"></span>{SITE.availability}</p>}
+    {CONNECT.description && <p class="line">{CONNECT.description}</p>}
+    {CONNECT.availability && <p class="avail"><span class="dot" aria-hidden="true"></span>{CONNECT.availability}</p>}
   </div>
   <div class="actions">
-    {SITE.emailEncoded && (
-      <a class="btn email" href="#contact" data-e={SITE.emailEncoded}>
+    {CONNECT.emailEncoded && (
+      <a class="btn email" href="#contact" data-e={CONNECT.emailEncoded}>
         <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7" /><rect x="2" y="4" width="20" height="16" rx="2" /></svg>
         Send me an email
       </a>
