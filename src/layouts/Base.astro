@@ -26,7 +26,17 @@ const props = Astro.props;
         if (!hash || hash === '#') return false;
         const el = document.getElementById(decodeURIComponent(hash.slice(1)));
         if (!el) return false;
-        const fits = el.getBoundingClientRect().height <= window.innerHeight - 48;
+        const heading = /^H[2-4]$/.test(el.tagName);
+        const fits = !heading && el.getBoundingClientRect().height <= window.innerHeight - 48;
+        // The sticky header shrinks once the page scrolls; for heading links, compact it first so the heading doesn't shift mid-jump.
+        const bar = document.querySelector<HTMLElement>('.nav-bar');
+        const inner = bar?.querySelector<HTMLElement>('.site-header');
+        if (heading && bar && inner && !bar.classList.contains('scrolled')) {
+          inner.style.transition = 'none';
+          bar.classList.add('scrolled');
+          void inner.offsetHeight;
+          inner.style.transition = '';
+        }
         const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         el.scrollIntoView({ block: fits ? 'center' : 'start', behavior: smooth && !reduce ? 'smooth' : 'auto' });
         return true;
@@ -47,6 +57,19 @@ const props = Astro.props;
         { rootMargin: '0px 0px -10% 0px', threshold: 0.08 },
       );
       document.querySelectorAll('.reveal').forEach((el) => revealIO.observe(el));
+
+      // Heading anchors in posts and case studies: a # link to share a specific section.
+      const slug = (s: string) => s.toLowerCase().trim().replace(/[^a-z0-9\s-]/g, '').replace(/\s+/g, '-');
+      document.querySelectorAll<HTMLHeadingElement>('.prose h2, .prose h3').forEach((h) => {
+        if (!h.id) h.id = slug(h.textContent ?? '');
+        if (!h.id) return;
+        const a = document.createElement('a');
+        a.className = 'h-anchor';
+        a.href = `#${h.id}`;
+        a.textContent = '#';
+        a.setAttribute('aria-label', `Link to section: ${h.textContent}`);
+        h.append(a);
+      });
 
       // Code blocks in posts and case studies: language label and a copy button.
       const LANGS: Record<string, string> = { csharp: 'C#', cs: 'C#', sql: 'SQL', tsql: 'T-SQL', js: 'JavaScript', javascript: 'JavaScript', ts: 'TypeScript', typescript: 'TypeScript', json: 'JSON', yaml: 'YAML', yml: 'YAML', bash: 'Bash', sh: 'Shell', powershell: 'PowerShell', ps1: 'PowerShell', html: 'HTML', css: 'CSS', xml: 'XML', python: 'Python', py: 'Python' };

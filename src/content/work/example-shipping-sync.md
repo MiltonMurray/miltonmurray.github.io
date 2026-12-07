@@ -22,7 +22,8 @@ ai:
 draft: false
 ---
 
-> **Example case study.** Every detail here is made up to show the format.
+> **Example**
+> Every detail here is made up to show the format.
 
 ## The goal
 
@@ -41,6 +42,9 @@ I owned the rewrite end to end: the design, the implementation, the rollout plan
 ## Approach and tradeoffs
 
 I replaced the full nightly export with an incremental sync. Shipment changes are captured as they happen, published to a queue, and applied by an idempotent consumer, so a retry can never double-apply an update.
+
+> **Engineering decision**
+> Chose queue-based incremental processing over optimizing the nightly job. Trade-off: more moving parts to operate, in exchange for minutes instead of hours.
 
 **Alternatives I rejected:**
 

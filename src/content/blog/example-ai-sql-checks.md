@@ -9,7 +9,8 @@ coverAlt: "A SQL query marked as an agent draft beside a five-item review checkl
 draft: false
 ---
 
-> **Example post.** This shows the format and tone of a finished post.
+> **Example**
+> This shows the format and tone of a finished post.
 
 AI agents are now the fastest way I know to get a first draft of a query. They're also the fastest way I know to ship a slow, wrong, or dangerous one. The draft isn't the problem. Trusting it is.
 
@@ -48,4 +49,5 @@ If I can't walk a teammate through every line, I don't understand it well enough
 
 ## The point
 
-The agent saves me the typing. It doesn't save me the thinking.
+> **Key takeaway**
+> The agent saves me the typing. It doesn't save me the thinking.
