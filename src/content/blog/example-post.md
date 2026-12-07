@@ -2,11 +2,11 @@
 title: "[POST TITLE]"
 description: "[One-sentence summary: the question the post answers.]"
 pubDate: 2026-12-06
+updatedDate: 2026-12-07
 tag: "[TAG]"
 aiUse: "[research / editing / none]"
-draft: false
+draft: true
 ---
-
 [Opening paragraph: the situation and the tension that makes it worth reading.]
 
 ## [Section heading]
