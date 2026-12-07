@@ -4,22 +4,27 @@ summary: "[One sentence: the problem you solved and a measurable result.]"
 domain: "[DOMAIN]"
 year: "[YEAR]"
 role: "[Your role and ownership]"
-stack: ["[Tech]", "[Tech]", "[Tech]"]
+stack:
+  - "[Tech]"
+  - "[Tech]"
+  - "[Tech]"
 timeline: "[Duration]"
 aiAssisted: true
 order: 1
 metrics:
-  - { value: "[X%]", label: "[Measured result 1]" }
-  - { value: "[N×]", label: "[Measured result 2]" }
-  - { value: "[N]", label: "[Measured result 3]" }
+  - value: "[X%]"
+    label: "[Measured result 1]"
+  - value: "[N×]"
+    label: "[Measured result 2]"
+  - value: "[N]"
+    label: "[Measured result 3]"
 ai:
   summary: "[Where agents did the heavy lifting, and what you kept for yourself.]"
   delegated: "[Task]"
   reviewed: "[What I checked]"
   proof: "[Tests or benchmarks]"
-draft: false
+draft: true
 ---
-
 ## The problem
 
 [What was broken or missing, who it affected, and why it mattered to the business.]
