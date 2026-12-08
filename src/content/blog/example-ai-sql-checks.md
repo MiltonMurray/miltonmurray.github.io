@@ -1,14 +1,16 @@
 ---
-title: "What I check before trusting AI-generated SQL"
-description: "AI agents write SQL fast. Here are the five checks I run before any of it touches production."
+title: What I check before trusting AI-generated SQL
+description: >-
+  AI agents write SQL fast. Here are the five checks I run before any of it
+  touches production.
 pubDate: 2026-12-01
-tag: "Agentic Engineering"
-aiUse: "outlining and editing"
-cover: "/uploads/example-ai-sql-checks-cover.png"
-coverAlt: "A SQL query marked as an agent draft beside a five-item review checklist"
-draft: false
+updatedDate: 2026-12-08
+tag: Agentic Engineering
+cover: /uploads/example-ai-sql-checks-cover.png
+coverAlt: A SQL query marked as an agent draft beside a five-item review checklist
+aiUse: outlining and editing
+draft: true
 ---
-
 > **Example**
 > This shows the format and tone of a finished post.
 
