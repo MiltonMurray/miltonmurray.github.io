@@ -1,27 +1,45 @@
 ---
 title: "Shipping sync rewrite: from a 4-hour batch job to near-real-time updates"
-summary: "Built an incremental shipping sync that brought shipment updates from hours to minutes and runs without manual attention."
-domain: "E-commerce fulfillment"
+summary: >-
+  Built an incremental shipping sync that brought shipment updates from hours to
+  minutes and runs without manual attention.
+domain: E-commerce fulfillment
 year: "2025"
 role: "Lead engineer: owned design, implementation and rollout"
-stack: [".NET 8", "C#", "SQL Server", "Azure Service Bus"]
-timeline: "10 weeks"
+stack:
+  - .NET 8
+  - C#
+  - SQL Server
+  - Azure Service Bus
+timeline: 10 weeks
 aiAssisted: true
 order: 1
-diagram: "/uploads/example-shipping-sync.png"
-diagramCaption: "Before and after: a nightly batch export replaced by change capture, a queue and an idempotent consumer."
+diagram: /uploads/example-shipping-sync.png
+diagramCaption: >-
+  Before and after: a nightly batch export replaced by change capture, a queue
+  and an idempotent consumer.
 metrics:
-  - { value: "4h → 6m", label: "Time for a shipment update to reach the storefront" }
-  - { value: "0", label: "Manual interventions needed in the 3 months after launch" }
-  - { value: "-70%", label: "Database load during the old batch window" }
+  - value: 4h → 6m
+    label: Time for a shipment update to reach the storefront
+  - value: "0"
+    label: Manual interventions needed in the 3 months after launch
+  - value: -70%
+    label: Database load during the old batch window
 ai:
-  summary: "Agents handled the repetitive groundwork. I owned the design, the data-safety rules, and every change that touched production."
-  delegated: "Mapping the legacy job's SQL, generating test fixtures, first drafts of integration tests"
-  reviewed: "Every generated query against production plans, idempotency and retry logic, the cutover runbook"
-  proof: "Parallel run for 2 weeks with row-by-row diffing; zero mismatches before cutover"
-draft: false
+  summary: >-
+    Agents handled the repetitive groundwork. I owned the design, the
+    data-safety rules, and every change that touched production.
+  delegated: >-
+    Mapping the legacy job's SQL, generating test fixtures, first drafts of
+    integration tests
+  reviewed: >-
+    Every generated query against production plans, idempotency and retry logic,
+    the cutover runbook
+  proof: >-
+    Parallel run for 2 weeks with row-by-row diffing; zero mismatches before
+    cutover
+draft: true
 ---
-
 > **Example**
 > Every detail here is made up to show the format.
 
