@@ -1,7 +1,7 @@
 ---
 type: note
 title: "What Teamfight Tactics Can Teach Us About Agentic Engineering"
-description: "Why I think agentic engineering is becoming a problem of combining limited resources and specialized capabilities, the way a competitive strategy game is."
+description: "How the strategy of a competitive game is making the new age of software engineering fun for me."
 pubDate: 2026-12-12
 tag: "Agentic Engineering"
 series: "Agentic Engineering Perspectives"
@@ -9,105 +9,94 @@ aiUse: "organizing and editing my own brain dump"
 draft: true
 ---
 
-I've noticed that I approach agentic engineering the same way I approach Teamfight Tactics.
+I've noticed that I'm starting to approach agentic engineering the same way I approach Teamfight Tactics, and it's making the work more fun.
 
-When I play TFT competitively, most of the enjoyment comes from understanding the system behind the game: the mechanics, which builds work and why, where compositions fail, how to manage resources, and how to outperform other players. Working with AI gives me the same kind of stimulation. New models, tools, agents, and execution strategies keep arriving, each with its own capabilities, limits, and costs, and I research them the way I'd research a balance patch:
+When I play TFT competitively, most of the enjoyment isn't the playing itself. It's understanding the system behind the game: the mechanics, which builds work and why, where a composition falls apart, how to manage my economy, and how to find an edge other players miss. I like taking a composition apart to see what makes it strong.
 
-- What capabilities are available?
-- How do they interact?
-- What's the most effective combination?
+Working with AI is giving me that same feeling. New models, tools, agents, and execution strategies keep arriving, each with its own strengths, weaknesses, and costs. Every release feels like a balance patch, and I catch myself researching it the way I would a new set:
+
+- What's available now?
+- How do these pieces interact?
+- What's the strongest combination?
 - What is everyone else overlooking?
-- Can I get better results with fewer resources?
+- Can I get a better result with fewer resources?
 
-That makes me think agentic engineering is becoming a discipline where strategic judgment matters as much as knowing the tools.
+Software engineering is changing fast, and a lot of that change could feel like pressure. Framing it as a strategy game turns it into something I want to dig into.
 
-## The strongest unit isn't the strongest composition
+## Theorycrafting a composition
 
-In TFT, players theorycraft compositions: how units, traits, items, and economy decisions combine into a stronger whole. The strongest individual unit doesn't make the strongest team. A weaker unit can be worth more because it complements the others. An expensive unit may not justify its cost in the current game.
+In TFT, I theorycraft before and during a game: how units, traits, items, and economy decisions could combine into something stronger than the sum of its parts. The strongest single unit doesn't make the strongest team. A weaker unit can be worth more because it fits what the others need. An expensive unit isn't always worth the gold.
 
-Agentic systems work the same way. A powerful reasoning model doesn't automatically make a workflow more effective. A specialized agent on a cheaper model, with the right tools, knowledge, and execution policies, can be the better fit for a responsibility. Agents can complement each other, or duplicate work, interfere, and add coordination overhead.
-
-What matters is how the components are assembled, not how strong each one is alone. That's what I want to min-max.
+Building with agents scratches the same itch. The most powerful model isn't automatically the best choice for every job. A specialized agent on a cheaper model, with the right tools and instructions, can be the better pick. Two agents can complement each other, or step on each other and waste effort. Figuring out which is the fun part.
 
 | Teamfight Tactics | Agentic engineering |
 | --- | --- |
-| Gold economy | Token, compute, time, and financial budgets |
+| Gold economy | Token, compute, time, and money budgets |
 | Units | Specialized agents |
-| Traits and synergies | Complementary capabilities |
+| Traits and synergies | Capabilities that complement each other |
 | Items | Tools, skills, memory, and knowledge |
-| Team compositions | Agent configurations and orchestration strategies |
+| Team compositions | Agent setups and orchestration strategies |
 | Positioning | Execution order, dependencies, and responsibilities |
-| Pivoting | Changing strategy based on circumstances |
-| Meta | Currently effective strategies and technologies |
-| Balance patches | Changes in models, tools, APIs, and pricing |
-| Min-maxing | Optimizing outcomes under constraints |
+| Pivoting | Changing strategy when the situation changes |
+| Meta | What currently works best |
+| Balance patches | New models, tools, APIs, and pricing |
+| Min-maxing | Getting the best outcome under constraints |
 
-These are analogies, not technical equivalences. Both environments are about combining limited resources and individual capabilities to reach an objective.
+These are analogies, not technical equivalences. But they map closely enough that the same instincts carry over.
 
-## Spending resources is an engineering decision
+## Managing the economy
 
-Having gold isn't enough. You need to know when and where to spend it. Every model call, reasoning pass, agent session, context retrieval, and validation step costs something. Sometimes spending more produces a much better outcome. Often it adds very little.
+Half of being good at TFT is economy: knowing when to save, when to spend, and when spending more won't change the outcome. Agentic work has the same tension. Every model call, reasoning pass, agent session, and validation step costs something. Sometimes spending more gets a much better result. Often it barely moves the needle.
 
-So the real questions are about allocation:
+So I find myself asking economy questions:
 
-- When is an expensive reasoning model worth it, and when is a smaller one enough?
-- When does an agent need more context?
-- When should work run sequentially, and when concurrently?
-- When does collaboration add value, and when is it overhead?
-- When should deterministic code replace AI reasoning?
-- When should an agent stop, escalate, or hand off to a human?
+- Is this worth the expensive model, or will a smaller one do?
+- Does this agent need more context, or is it already enough?
+- Should these run one after another or at the same time?
+- Is a second agent adding value, or just cost?
+- Would plain deterministic code beat AI reasoning here?
+- When should an agent give up and hand off to me?
 
-None of these should be answered by maximizing intelligence, autonomy, or volume. The goal is spending the right amount to reach the intended outcome.
+Treating those as strategic decisions instead of settings to max out is a big part of what makes this enjoyable.
 
-## More agents is not a better build
+## A bigger board isn't a better build
 
-I've seen a lot of excitement around running large numbers of concurrent coding sessions and letting agents iterate until something works. My first reaction is to question the efficiency of the whole system.
+I see a lot of excitement about running huge numbers of agents at once. My instinct comes straight from the game: a board full of expensive units isn't automatically a strong composition.
 
-If one composition uses twenty agents and another uses five, I want to know: did the larger one produce better software, finish faster, or introduce more defects? How much code did it generate that nobody needed? How much coordination, rework, and human intervention did it take?
+If one setup uses twenty agents and another uses five, I want to know which one actually won. Which produced better software, finished faster, needed less rework, and needed less of my time? The number of agents alone doesn't tell me. The result does.
 
-Twenty agents can be justified. The number alone tells me nothing. Stacking expensive units doesn't guarantee a strong build either. I want to measure outcomes, not activity.
+## Learning the meta
 
-## Two strategic problems
+What keeps a competitive game interesting is that the meta keeps moving. A patch drops, the strongest builds change, and the players who understand why things work adapt fastest. Memorizing last week's best build doesn't help for long.
 
-Thinking about compositions led me somewhere else. The same set of agents can be organized very differently: a sequential workflow for one objective, concurrent agents for another, architectural oversight for complex work, very little orchestration for routine maintenance, heavy verification for anything security-sensitive.
+AI moves the same way. A new model changes the economics of a workflow. A new tool makes a step unnecessary. That could be exhausting. Through the lens of the game, it's the opposite: every change is a new puzzle and a chance to find a better build before everyone else does. I'd rather understand the principles behind what works than depend on one setup that happens to work today.
 
-So there are two separate problems: choosing the right agents, and choosing the right production structure for them to work in. I'm writing about the second one in "Are We Building Software Factories?"
+## Keeping score
 
-## Learn the meta, not the build
+Games are fun partly because you can see whether you're improving. I want that in my engineering too. Not counting lines of code or agents, but tracking things that show whether a setup is actually better:
 
-Competitive games have an evolving meta. Strategies get discovered, patches change the numbers, and what worked last month stops working. Understanding why the meta works is worth more than memorizing the current best build.
+- Did it produce a working, verified result?
+- What did it cost?
+- How long did it take?
+- How much did I have to step in?
+- Would it work again on the next task?
 
-AI engineering moves the same way. A new model can change the economics of a workflow. A new tool can remove a step entirely. Better memory can change how context should be distributed. I don't want my skills to depend on a configuration that happens to work today. I want the principles that let me adapt, and systems that can take in new models and tools without being rebuilt.
+Having a way to compare one approach against another is what turns experimenting into a game I can get better at.
 
-## Competing on effectiveness
+## Where the analogy stops
 
-What excites me is competing on the quality of the systems I engineer: who can design a production system that consistently delivers better outcomes under the same constraints. Not who generates the most code or runs the most agents. Useful measures would include:
+Software engineering isn't a game with fixed rules and a clear scoreboard. Requirements are fuzzy, quality is hard to measure, and some consequences show up months later. Agents aren't predictable units either. The same setup can behave differently from one run to the next.
 
-- Cost per verified deliverable.
-- Completion rate and time to completion.
-- Reliability across repeated runs.
-- Maintainability of the result.
-- Coordination overhead and human intervention.
-
-Reproducible benchmarks could make strategies comparable. They'd need careful design, though, or people would optimize for the benchmark instead of real engineering value.
-
-## Where the analogy breaks
-
-Software engineering isn't a game with fixed rules and a clear score. Requirements are ambiguous, quality is hard to quantify, and consequences show up late. Agents aren't predictable units either. Their behavior varies across models, contexts, and runs.
-
-That makes the problem harder, but I don't think it breaks the analogy. It adds problems of measurement, uncertainty, and reliability on top of the strategic one.
+I'm not trying to turn engineering into a video game. I'm borrowing the parts of competitive games I already love, the theorycrafting, experimenting, optimizing, and adapting, and bringing that mindset to work I want to get better at.
 
 ## What I want to explore
 
-I think a core skill in agentic engineering will be understanding, combining, and optimizing intelligent capabilities under constraints. The advantage goes to the engineer who understands the whole system, and that knowledge reaches past AI into distributed systems, operations research, economics, and optimization.
-
-I'm less interested in becoming the best user of a particular assistant and more interested in learning to assemble effective intelligent systems.
+I want to keep treating this new era of software engineering as a strategy game I enjoy studying. Learn the pieces, test compositions, manage the economy, adapt to the meta, and keep score honestly. If it stays fun, I'll keep getting better at it.
 
 ## Open questions
 
-- When does adding another agent actually improve outcomes?
-- How can synergy between agents be measured?
-- Can objectives be matched to the best compositions under a fixed budget?
-- Can the engineering meta be studied systematically instead of anecdotally?
-- How should quality be measured without rewarding superficial optimization?
-- How much of this is already solved by established optimization disciplines?
+- How do I tell when adding another agent actually helps?
+- What's a fair way to compare two setups against each other?
+- Which of my game instincts transfer, and which mislead me?
+- How do I keep score without optimizing for the wrong numbers?
+- How do I keep up with a fast-moving meta without chasing every new release?
