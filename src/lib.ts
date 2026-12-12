@@ -65,22 +65,52 @@ function loadGraph() {
 }
 
 // Everything the "How this idea developed" section needs. Drafts never appear.
+// Notes are seeds: a note lists everything that grew from it, however many steps
+// away, and later work names the seed notes it started from.
 export async function getConnections(entry: Entry) {
   const byKey = await loadGraph();
   const self = keyOf(entry.collection, entry.id);
   const live = [...byKey.values()].filter((e) => !e.data.draft);
-  const buildsOn = [...entry.data.buildsOnPosts, ...entry.data.buildsOnWork]
-    .map((r) => byKey.get(keyOf(r.collection, r.id))!)
-    .filter((e) => !e.data.draft)
+  const parentsOf = (e: Entry) =>
+    [...e.data.buildsOnPosts, ...e.data.buildsOnWork]
+      .map((r) => byKey.get(keyOf(r.collection, r.id))!)
+      .filter((p) => !p.data.draft);
+  const childrenOf = (k: string) =>
+    live.filter((e) => [...e.data.buildsOnPosts, ...e.data.buildsOnWork].some((r) => keyOf(r.collection, r.id) === k));
+  // Walk the links in one direction, guarding against accidental loops.
+  const walk = (start: Entry, next: (e: Entry) => Entry[]) => {
+    const seen = new Map<string, Entry>();
+    const stack = next(start);
+    while (stack.length) {
+      const e = stack.pop()!;
+      const k = keyOf(e.collection, e.id);
+      if (k === self || seen.has(k)) continue;
+      seen.set(k, e);
+      stack.push(...next(e));
+    }
+    return [...seen.values()];
+  };
+
+  const parents = parentsOf(entry);
+  const isNote = entry.collection === 'blog' && entry.data.type === 'note';
+  const directKeys = new Set(parents.map((e) => keyOf(e.collection, e.id)));
+
+  const buildsOn = parents.map(itemOf).sort(sortItems);
+  // Seed notes further up the chain than the direct "Builds on" links.
+  const startedAs = isNote
+    ? []
+    : walk(entry, parentsOf)
+        .filter((e) => e.collection === 'blog' && e.data.type === 'note' && !directKeys.has(keyOf(e.collection, e.id)))
+        .map(itemOf)
+        .sort(sortItems);
+  // A note shows the whole tree it seeded; anything else shows its next step.
+  const followedBy = (isNote ? walk(entry, (e) => childrenOf(keyOf(e.collection, e.id))) : childrenOf(self))
     .map(itemOf)
     .sort(sortItems);
-  const followedBy = live
-    .filter((e) => [...e.data.buildsOnPosts, ...e.data.buildsOnWork].some((r) => keyOf(r.collection, r.id) === self))
-    .map(itemOf)
-    .sort(sortItems);
+
   const seriesName = entry.data.series?.trim();
   const series = seriesName
     ? live.filter((e) => e.data.series?.trim() === seriesName).map((e) => ({ ...itemOf(e), current: keyOf(e.collection, e.id) === self })).sort(sortItems)
     : [];
-  return { buildsOn, followedBy, seriesName, series: series.length > 1 ? series : [] };
+  return { isNote, startedAs, buildsOn, followedBy, seriesName, series: series.length > 1 ? series : [] };
 }

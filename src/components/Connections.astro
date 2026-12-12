@@ -1,20 +1,29 @@
 ---
-// "How this idea developed": earlier work this builds on, later work that
-// builds on it, and the rest of its series. Renders nothing when empty.
+// "How this idea developed": the seed notes it started as, earlier work it
+// builds on, what followed (for a note: everything that grew from it), and the
+// rest of its series. Renders nothing when empty.
 import type { LinkItem } from '../lib';
 import { formatDate } from '../lib';
 interface Props {
+  isNote: boolean;
+  startedAs: LinkItem[];
   buildsOn: LinkItem[];
   followedBy: LinkItem[];
   seriesName?: string;
   series: (LinkItem & { current: boolean })[];
 }
-const { buildsOn, followedBy, seriesName, series } = Astro.props;
-const has = buildsOn.length || followedBy.length || series.length;
+const { isNote, startedAs, buildsOn, followedBy, seriesName, series } = Astro.props;
+const has = startedAs.length || buildsOn.length || followedBy.length || series.length;
 ---
 {has ? (
   <section class="connections" aria-labelledby="connections-h">
     <h2 id="connections-h">How this idea developed</h2>
+    {startedAs.length > 0 && (
+      <div class="group">
+        <h3>Started as</h3>
+        <ul>{startedAs.map((i) => <li><a href={i.href}>{i.title}</a><span class="m">{i.kind}{i.date && ` · ${formatDate(i.date)}`}</span></li>)}</ul>
+      </div>
+    )}
     {buildsOn.length > 0 && (
       <div class="group">
         <h3>Builds on</h3>
@@ -23,7 +32,7 @@ const has = buildsOn.length || followedBy.length || series.length;
     )}
     {followedBy.length > 0 && (
       <div class="group">
-        <h3>Followed by</h3>
+        <h3>{isNote ? 'What grew from this' : 'Followed by'}</h3>
         <ul>{followedBy.map((i) => <li><a href={i.href}>{i.title}</a><span class="m">{i.kind}{i.date && ` · ${formatDate(i.date)}`}</span></li>)}</ul>
       </div>
     )}

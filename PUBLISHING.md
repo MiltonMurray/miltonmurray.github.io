@@ -23,12 +23,19 @@ How these map to what a reader should trust:
 
 ## Connecting ideas
 
+**Start with a note.** Notes are seeds: articles, experiments and case studies grow from them. It's encouraged, not required. Work that never started as a note can still be published.
+
 Connections are always added to the **newer** entry, never the older one. That keeps older posts exactly as published, with their original dates, even when your thinking changes.
 
 - **Builds on (posts)** (`buildsOnPosts`): earlier posts this one develops.
 - **Builds on (work)** (`buildsOnWork`): earlier case studies or projects this one develops.
 
-The older entry automatically shows a **Followed by** link back. You never edit it.
+The older entry shows the link back automatically. You never edit it. At the end of each page, **How this idea developed** shows:
+
+- **Started as:** the seed notes at the root of the chain, even several steps back.
+- **Builds on:** the direct links you picked.
+- **What grew from this** (on notes): everything that came from the note, however many steps away.
+- **Followed by** (on everything else): the next step.
 
 A typical path, all optional and in any order:
 
@@ -46,7 +53,7 @@ Note  →  Article  →  Experiment  →  Case study  →  Product
 2. Months later, publish an article. Under **Builds on (posts)**, pick that note.
 3. Later, publish a case study. Under **Builds on (posts)**, pick the article.
 
-Result: the case study shows where it came from, and the note shows everything that followed it, under **How this idea developed** at the end of each page.
+Result: the case study shows it **started as** the note, and the note lists both the article and the case study under **What grew from this**.
 
 In a file, the same thing looks like:
 
