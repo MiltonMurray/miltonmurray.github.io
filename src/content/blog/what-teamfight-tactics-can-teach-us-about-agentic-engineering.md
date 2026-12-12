@@ -2,9 +2,8 @@
 type: note
 title: "What Teamfight Tactics Can Teach Us About Agentic Engineering"
 description: "How the strategy of a competitive game is making the new age of software engineering fun for me."
-pubDate: 2026-12-12T09:00:00-05:00
+pubDate: 2026-12-12
 tag: "Agentic Engineering"
-series: "Agentic Engineering Perspectives"
 aiUse: "organizing and editing my own brain dump"
 draft: true
 ---

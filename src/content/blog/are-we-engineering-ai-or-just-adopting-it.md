@@ -2,9 +2,8 @@
 type: note
 title: "Are We Engineering AI or Just Adopting It?"
 description: "The difference between adopting AI as a product and engineering systems that use AI as a computational capability."
-pubDate: 2026-12-12T09:02:00-05:00
+pubDate: 2026-12-12
 tag: "Agentic Engineering"
-series: "Agentic Engineering Perspectives"
 aiUse: "organizing and editing my own brain dump"
 draft: true
 ---
