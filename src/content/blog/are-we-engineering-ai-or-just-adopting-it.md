@@ -1,13 +1,17 @@
 ---
 type: note
-title: "Are We Engineering AI or Just Adopting It?"
-description: "The difference between adopting AI as a product and engineering systems that use AI as a computational capability."
+title: Are We Engineering AI or Just Adopting It?
+description: >-
+  The difference between adopting AI as a product and engineering systems that
+  use AI as a computational capability.
 pubDate: 2026-12-12
-tag: "Engineering Philosophy"
-aiUse: "organizing and editing my own brain dump"
-draft: true
+updatedDate: 2026-12-12
+tag: Engineering Philosophy
+aiUse: organizing and editing my own brain dump
+draft: false
+buildsOnPosts: []
+buildsOnWork: []
 ---
-
 When an AI company introduces subagents, people build inside that implementation of subagents. When a company introduces persistent assistants, people explore that version of persistent assistants. When a company ships a software factory, people work within that factory's architecture.
 
 Those products are specific implementations of broader engineering ideas. They aren't the boundaries of what can be engineered. I'm interested in what's underneath them.
