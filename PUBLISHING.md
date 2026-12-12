@@ -8,7 +8,7 @@ Pick a **Type** (`type`) for every post. It shows as a small label on the post a
 
 | Type | Use it for | Example |
 | --- | --- | --- |
-| **Note** (`note`) | An original observation, question or hypothesis. No conclusion required. | "More Agents Doesn't Mean Better Engineering" |
+| **Note** (`note`) | An original observation, question or hypothesis. No conclusion required. | "What Teamfight Tactics Can Teach Us About Agentic Engineering" |
 | **Article** (`article`) | Developed knowledge and reasoning, often expanding an earlier note. | "What I check before trusting AI-generated SQL" |
 | **Experiment** (`experiment`) | A hypothesis put to the test: method, observations, findings, limits. A failed experiment is still worth publishing. | "Can an agent write idempotent consumers unaided?" |
 
@@ -49,7 +49,7 @@ Note  →  Article  →  Experiment  →  Case study  →  Product
 
 ### Example
 
-1. Publish a note: `more-agents-doesnt-mean-better-engineering`.
+1. Publish a note: `what-teamfight-tactics-can-teach-us-about-agentic-engineering`.
 2. Months later, publish an article. Under **Builds on (posts)**, pick that note.
 3. Later, publish a case study. Under **Builds on (posts)**, pick the article.
 
@@ -59,7 +59,7 @@ In a file, the same thing looks like:
 
 ```yaml
 type: article
-buildsOnPosts: ["more-agents-doesnt-mean-better-engineering"]
+buildsOnPosts: ["what-teamfight-tactics-can-teach-us-about-agentic-engineering"]
 ```
 
 ## Series
