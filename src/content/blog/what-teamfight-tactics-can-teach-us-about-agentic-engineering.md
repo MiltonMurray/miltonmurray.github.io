@@ -1,13 +1,17 @@
 ---
 type: note
-title: "What Teamfight Tactics Can Teach Us About Agentic Engineering"
-description: "How the strategy of a competitive game is making the new age of software engineering fun for me."
+title: What Teamfight Tactics Can Teach Us About Agentic Engineering
+description: >-
+  How the strategy of a competitive game is making the new age of software
+  engineering fun for me.
 pubDate: 2026-12-12
-tag: "Strategy"
-aiUse: "organizing and editing my own brain dump"
-draft: true
+updatedDate: 2026-12-12
+tag: Strategy
+aiUse: organizing and editing my own brain dump
+draft: false
+buildsOnPosts: []
+buildsOnWork: []
 ---
-
 I've noticed that I'm starting to approach agentic engineering the same way I approach Teamfight Tactics, and it's making the work more fun.
 
 When I play TFT competitively, most of the enjoyment isn't the playing itself. It's understanding the system behind the game: the mechanics, which builds work and why, where a composition falls apart, how to manage my economy, and how to find an edge other players miss. I like taking a composition apart to see what makes it strong.
