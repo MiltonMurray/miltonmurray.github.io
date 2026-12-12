@@ -1,10 +1,27 @@
-import { defineCollection } from 'astro:content';
+import { defineCollection, reference } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
+
+// Pages CMS stores a picked entry as its file path (src/content/blog/my-post.md).
+// Astro identifies entries by id (my-post), so normalize before the reference check.
+const ref = (collection: 'blog' | 'work') =>
+  z.preprocess(
+    (v) => (typeof v === 'string' ? v.replace(/^.*\//, '').replace(/\.mdx?$/, '') : v),
+    reference(collection),
+  );
+
+// How an idea developed: links live on the NEWER entry ("builds on"), so older
+// entries are never edited. "Followed by" is derived at build time (src/lib.ts).
+const lineage = {
+  series: z.string().optional(),
+  buildsOnPosts: z.array(ref('blog')).default([]),
+  buildsOnWork: z.array(ref('work')).default([]),
+};
 
 const blog = defineCollection({
   loader: glob({ base: './src/content/blog', pattern: '**/*.{md,mdx}' }),
   schema: z.object({
+    type: z.enum(['note', 'article', 'experiment']).default('article'),
     title: z.string(),
     description: z.string(),
     pubDate: z.coerce.date(),
@@ -13,6 +30,7 @@ const blog = defineCollection({
     aiUse: z.string().default(''),
     cover: z.string().optional(),
     coverAlt: z.string().default(''),
+    ...lineage,
     draft: z.boolean().default(false),
   }),
 });
@@ -35,6 +53,7 @@ const work = defineCollection({
     diagram: z.string().optional(),
     diagramCaption: z.string().optional(),
     order: z.number().default(100),
+    ...lineage,
     draft: z.boolean().default(false),
   }),
 });

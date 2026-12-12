@@ -1,7 +1,8 @@
 ---
 import { render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
-import { getProjects } from '../../lib';
+import Connections from '../../components/Connections.astro';
+import { getProjects, getConnections } from '../../lib';
 
 export async function getStaticPaths() {
   const projects = await getProjects();
@@ -10,6 +11,7 @@ export async function getStaticPaths() {
 const { project } = Astro.props;
 const d = project.data;
 const { Content } = await render(project);
+const links = await getConnections(project);
 // Show the AI box only when something was actually written in it.
 const ai = d.ai && [d.ai.summary, d.ai.delegated, d.ai.reviewed, d.ai.proof].some((v) => v?.trim()) ? d.ai : undefined;
 ---
@@ -53,6 +55,7 @@ const ai = d.ai && [d.ai.summary, d.ai.delegated, d.ai.reviewed, d.ai.proof].som
           </div>
         </section>
       )}
+      <Connections {...links} />
     </article>
     <nav class="page-foot" aria-label="Case study"><a class="muted" href="/">← Back to home</a><a class="accent" href="/#contact">Work with me →</a></nav>
   </main>

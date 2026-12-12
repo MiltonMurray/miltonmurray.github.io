@@ -1,0 +1,58 @@
+---
+// "How this idea developed": earlier work this builds on, later work that
+// builds on it, and the rest of its series. Renders nothing when empty.
+import type { LinkItem } from '../lib';
+import { formatDate } from '../lib';
+interface Props {
+  buildsOn: LinkItem[];
+  followedBy: LinkItem[];
+  seriesName?: string;
+  series: (LinkItem & { current: boolean })[];
+}
+const { buildsOn, followedBy, seriesName, series } = Astro.props;
+const has = buildsOn.length || followedBy.length || series.length;
+---
+{has ? (
+  <section class="connections" aria-labelledby="connections-h">
+    <h2 id="connections-h">How this idea developed</h2>
+    {buildsOn.length > 0 && (
+      <div class="group">
+        <h3>Builds on</h3>
+        <ul>{buildsOn.map((i) => <li><a href={i.href}>{i.title}</a><span class="m">{i.kind}{i.date && ` · ${formatDate(i.date)}`}</span></li>)}</ul>
+      </div>
+    )}
+    {followedBy.length > 0 && (
+      <div class="group">
+        <h3>Followed by</h3>
+        <ul>{followedBy.map((i) => <li><a href={i.href}>{i.title}</a><span class="m">{i.kind}{i.date && ` · ${formatDate(i.date)}`}</span></li>)}</ul>
+      </div>
+    )}
+    {series.length > 0 && (
+      <div class="group">
+        <h3>Part of the series <span class="sn">{seriesName}</span></h3>
+        <ol>
+          {series.map((i) =>
+            i.current
+              ? <li aria-current="page"><span class="here">{i.title}</span><span class="m">You're reading this</span></li>
+              : <li><a href={i.href}>{i.title}</a><span class="m">{i.kind}{i.date && ` · ${formatDate(i.date)}`}</span></li>,
+          )}
+        </ol>
+      </div>
+    )}
+  </section>
+) : null}
+<style>
+  .connections { margin: 48px 0 0; padding-top: 28px; border-top: 1px solid var(--border); }
+  h2 { margin: 0 0 20px; font-family: var(--head); font-weight: 600; font-size: 22px; }
+  .group + .group { margin-top: 22px; }
+  h3 { margin: 0 0 10px; font-size: 13px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+  .sn { text-transform: none; letter-spacing: 0; color: var(--ink-3); }
+  ul, ol { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; }
+  ol { counter-reset: s; }
+  ol li { counter-increment: s; position: relative; padding-left: 30px; }
+  ol li::before { content: counter(s); position: absolute; left: 0; top: 1px; font-size: 13px; font-weight: 600; color: var(--muted); }
+  li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; font-size: 16px; }
+  li a { color: var(--accent); font-weight: 500; }
+  .here { color: var(--ink); font-weight: 600; }
+  .m { font-size: 13px; color: var(--muted); }
+</style>

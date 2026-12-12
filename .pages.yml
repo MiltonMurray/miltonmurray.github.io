@@ -11,12 +11,13 @@ content:
     path: src/content/blog
     filename: "{primary}.md"
     view:
-      fields: [title, pubDate, tag, draft]
+      fields: [title, type, pubDate, draft]
       primary: title
       default:
         sort: pubDate
         order: desc
     fields:
+      - { name: type, label: Type, type: select, default: article, options: { values: [ { value: note, label: "Note: an observation, question or hypothesis" }, { value: article, label: "Article: developed knowledge and reasoning" }, { value: experiment, label: "Experiment: a hypothesis put to the test" } ] } }
       - { name: title, label: Title, type: string, required: true }
       - { name: description, label: Summary, type: text, required: true, description: "One sentence: the question the post answers. Also used for search results." }
       - { name: pubDate, label: Published, type: date, required: true }
@@ -25,6 +26,9 @@ content:
       - { name: cover, label: Cover image, type: image, description: "Optional. Shown at the top of the post, on its card, and as the LinkedIn/X preview. Best size: 1200 × 630." }
       - { name: coverAlt, label: Cover image description, type: string, description: "Short description of the image for screen readers. Leave empty if it's decorative." }
       - { name: aiUse, label: AI used for, type: string, description: "Optional. Shown as a small note at the end of the post, e.g. outlining and editing. Leave empty to hide." }
+      - { name: series, label: Series, type: string, description: "Optional. Entries with the same series name are listed together, in date order. e.g. Agentic Engineering Perspectives" }
+      - { name: buildsOnPosts, label: Builds on (posts), type: reference, options: { collection: blog, multiple: true, search: title, label: "{title}" }, description: "Optional. Earlier posts this develops. They show a 'Followed by' link back automatically; don't edit them." }
+      - { name: buildsOnWork, label: Builds on (work), type: reference, options: { collection: work, multiple: true, search: title, label: "{title}" }, description: "Optional. Earlier case studies or projects this develops." }
       - { name: draft, label: Draft (hide from site), type: boolean, default: false }
       - { name: body, label: Post, type: rich-text }
 
@@ -67,6 +71,9 @@ content:
           - { name: delegated, label: Delegated, type: string }
           - { name: reviewed, label: I reviewed, type: string }
           - { name: proof, label: Proof, type: string }
+      - { name: series, label: Series, type: string, description: "Optional. Entries with the same series name are listed together, in date order. e.g. Agentic Engineering Perspectives" }
+      - { name: buildsOnPosts, label: Builds on (posts), type: reference, options: { collection: blog, multiple: true, search: title, label: "{title}" }, description: "Optional. Earlier posts this develops. They show a 'Followed by' link back automatically; don't edit them." }
+      - { name: buildsOnWork, label: Builds on (work), type: reference, options: { collection: work, multiple: true, search: title, label: "{title}" }, description: "Optional. Earlier case studies or projects this develops." }
       - { name: draft, label: Draft (hide from site), type: boolean, default: false }
       - { name: body, label: Case study, type: rich-text }
 

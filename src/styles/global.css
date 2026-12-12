@@ -81,6 +81,7 @@ img { max-width: 100%; height: auto; }
 .reading { width: min(92vw, 72ch); margin: 0 auto; }
 
 .chip { display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; background: var(--chip); color: var(--muted); }
+.kind { font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-3); }
 .chip-accent { background: rgba(124, 211, 245, 0.1); color: var(--accent); }
 .pill { padding: 6px 14px; background: var(--chip); border: 1px solid var(--border); border-radius: 999px; color: var(--ink); }
 .pill-accent { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
