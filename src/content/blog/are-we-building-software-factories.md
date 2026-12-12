@@ -3,7 +3,7 @@ type: note
 title: "Are We Building Software Factories?"
 description: "What industrial manufacturing might teach us about organizing and evaluating agentic software development, beyond running more coding sessions."
 pubDate: 2026-12-12
-tag: "Agentic Engineering"
+tag: "Orchestration"
 aiUse: "organizing and editing my own brain dump"
 draft: true
 ---
