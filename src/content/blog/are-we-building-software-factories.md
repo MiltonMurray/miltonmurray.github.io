@@ -1,13 +1,17 @@
 ---
 type: note
-title: "Are We Building Software Factories?"
-description: "What industrial manufacturing might teach us about organizing and evaluating agentic software development, beyond running more coding sessions."
+title: Are We Building Software Factories?
+description: >-
+  What industrial manufacturing might teach us about organizing and evaluating
+  agentic software development, beyond running more coding sessions.
 pubDate: 2026-12-12
-tag: "Orchestration"
-aiUse: "organizing and editing my own brain dump"
-draft: true
+updatedDate: 2026-12-12
+tag: Orchestration
+aiUse: organizing and editing my own brain dump
+draft: false
+buildsOnPosts: []
+buildsOnWork: []
 ---
-
 Autonomous software development systems are increasingly being called software factories. Many of them run lots of coding sessions at once, let agents work continuously, and generate large amounts of code.
 
 The idea interests me, but I don't think most of these approaches reflect what a real factory is. When I picture a factory, I don't picture many workers producing things as fast as possible. I picture a deliberately engineered system: specialized workers, machinery, defined responsibilities, dependencies, quality standards, schedules, maintenance, and constant process improvement.
