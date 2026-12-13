@@ -4,6 +4,7 @@
 // rest of its series. Renders nothing when empty.
 import type { LinkItem } from '../lib';
 import { formatDate } from '../lib';
+import ArrowLink from './ArrowLink.astro';
 interface Props {
   isNote: boolean;
   startedAs: LinkItem[];
@@ -21,19 +22,19 @@ const has = startedAs.length || buildsOn.length || followedBy.length || series.l
     {startedAs.length > 0 && (
       <div class="group">
         <h3>Started as</h3>
-        <ul>{startedAs.map((i) => <li><a href={i.href}>{i.title}</a><span class="m">{i.kind}{i.date && ` · ${formatDate(i.date)}`}</span></li>)}</ul>
+        <ul>{startedAs.map((i) => <li><ArrowLink href={i.href}>{i.title}</ArrowLink><span class="m">{i.kind}{i.date && ` · ${formatDate(i.date)}`}</span></li>)}</ul>
       </div>
     )}
     {buildsOn.length > 0 && (
       <div class="group">
         <h3>Builds on</h3>
-        <ul>{buildsOn.map((i) => <li><a href={i.href}>{i.title}</a><span class="m">{i.kind}{i.date && ` · ${formatDate(i.date)}`}</span></li>)}</ul>
+        <ul>{buildsOn.map((i) => <li><ArrowLink href={i.href}>{i.title}</ArrowLink><span class="m">{i.kind}{i.date && ` · ${formatDate(i.date)}`}</span></li>)}</ul>
       </div>
     )}
     {followedBy.length > 0 && (
       <div class="group">
         <h3>{isNote ? 'What grew from this' : 'Followed by'}</h3>
-        <ul>{followedBy.map((i) => <li><a href={i.href}>{i.title}</a><span class="m">{i.kind}{i.date && ` · ${formatDate(i.date)}`}</span></li>)}</ul>
+        <ul>{followedBy.map((i) => <li><ArrowLink href={i.href}>{i.title}</ArrowLink><span class="m">{i.kind}{i.date && ` · ${formatDate(i.date)}`}</span></li>)}</ul>
       </div>
     )}
     {series.length > 0 && (
@@ -43,7 +44,7 @@ const has = startedAs.length || buildsOn.length || followedBy.length || series.l
           {series.map((i) =>
             i.current
               ? <li aria-current="page"><span class="here">{i.title}</span><span class="m">You're reading this</span></li>
-              : <li><a href={i.href}>{i.title}</a><span class="m">{i.kind}{i.date && ` · ${formatDate(i.date)}`}</span></li>,
+              : <li><ArrowLink href={i.href}>{i.title}</ArrowLink><span class="m">{i.kind}{i.date && ` · ${formatDate(i.date)}`}</span></li>,
           )}
         </ol>
       </div>
@@ -61,7 +62,6 @@ const has = startedAs.length || buildsOn.length || followedBy.length || series.l
   ol li { counter-increment: s; position: relative; padding-left: 30px; }
   ol li::before { content: counter(s); position: absolute; left: 0; top: 1px; font-size: var(--fs-xs); font-weight: 600; color: var(--muted); }
   li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; font-size: var(--fs-base); }
-  li a { color: var(--accent); font-weight: 500; }
   .here { color: var(--ink); font-weight: 600; }
   .m { font-size: var(--fs-xs); color: var(--muted); }
 </style>

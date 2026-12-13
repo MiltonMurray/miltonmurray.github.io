@@ -3,6 +3,7 @@
 // plain links to static pages: no JavaScript, shareable, works everywhere.
 import Base from '../layouts/Base.astro';
 import PostRow from './PostRow.astro';
+import ArrowLink from './ArrowLink.astro';
 import { getPosts, TYPES, type PostType } from '../lib';
 interface Props { type?: PostType }
 const { type } = Astro.props;
@@ -20,7 +21,8 @@ const descriptions: Record<string, string> = {
 <Base title={title} description={descriptions[type ?? 'all']}>
   <main id="main" class="narrow list-page">
     <h1>Blog</h1>
-    <p class="intro">{descriptions[type ?? 'all']} <a href="/rss.xml">RSS</a></p>
+    <p class="intro">{descriptions[type ?? 'all']}</p>
+    <ArrowLink class="rss" href="/rss.xml">Subscribe via RSS</ArrowLink>
     <nav class="filters" aria-label="Filter posts by type">
       {filters.map((f) => <a href={f.href} aria-current={f.active ? 'page' : undefined}>{f.label}</a>)}
     </nav>
@@ -32,8 +34,8 @@ const descriptions: Record<string, string> = {
 <style>
   .list-page { padding-bottom: 88px; }
   h1 { margin: 24px 0 8px; font-weight: var(--fw-head); font-size: var(--fs-page); line-height: 1.1; }
-  .intro { margin: 0 0 24px; color: var(--muted); font-size: var(--fs-lg); }
-  .intro a { color: var(--accent); }
+  .intro { margin: 0 0 12px; color: var(--muted); font-size: var(--fs-lg); }
+  .list-page :global(.rss) { margin-bottom: 28px; }
   .filters { display: flex; flex-wrap: wrap; gap: 4px 24px; margin: 0 0 8px; border-bottom: 1px solid var(--border); }
   .filters a { padding: 10px 0; margin-bottom: -1px; border-bottom: 2px solid transparent; font-size: var(--fs-md); font-weight: 600; color: var(--muted); text-decoration: none; }
   .filters a:hover { color: var(--ink); }
