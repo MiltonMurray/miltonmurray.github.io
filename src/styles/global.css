@@ -33,9 +33,9 @@
   --fs-3xl: 30px;  --fs-4xl: 36px;  --fs-5xl: 56px;
   /* Sizes that scale with the screen */
   --fs-body: clamp(16px, 0.85rem + 0.25vw, 18px);     /* page body text */
-  --fs-prose: clamp(17px, 0.95rem + 0.3vw, 19px);     /* long paragraphs: posts, case studies, About */
+  --fs-prose: clamp(17px, 15.1px + 0.27vw, 22px);     /* long paragraphs: posts, case studies, About. Grows on large screens */
   --fs-h2: clamp(26px, 1.2rem + 1.2vw, 32px);         /* section headings inside posts */
-  --reading: 38rem;   /* text column width: about 65-70 characters per line at the prose size */
+  --reading: calc(var(--fs-prose) * 33);   /* text column width: tied to the prose size, so every screen gets about 65 characters per line */
   --fs-lead: clamp(18px, 1rem + 0.35vw, 22px);        /* intros and summaries */
   --fs-lead-lg: clamp(20px, 1.05rem + 0.5vw, 24px);   /* About lead paragraph */
   --fs-quote: clamp(28px, 1.2rem + 1.6vw, 44px);      /* About quote */
