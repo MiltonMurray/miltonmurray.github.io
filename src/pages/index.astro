@@ -59,29 +59,29 @@ const posts = (await getPosts()).slice(0, 3);
 </Base>
 
 <style>
-  .hero { position: relative; isolation: isolate; overflow: hidden; margin-top: 16px; padding: clamp(40px, 5vw, 96px) clamp(24px, 4vw, 72px); background: var(--card); background-image: radial-gradient(ellipse 60% 80% at 50% -10%, rgba(124, 211, 245, 0.12), transparent 70%); border: 1px solid var(--border); border-radius: 12px; }
+  .hero { position: relative; isolation: isolate; overflow: hidden; margin-top: 16px; padding: clamp(40px, 5vw, 96px) clamp(24px, 4vw, 72px); background: var(--card); border: 1px solid var(--border); border-radius: var(--r); }
   .hero-text { max-width: min(100%, 860px); }
-  h1 { margin: 0; font-weight: 700; font-size: clamp(36px, 1.2rem + 4.2vw, 92px); line-height: 1.02; letter-spacing: 0.01em; overflow-wrap: break-word; }
+  h1 { margin: 0; font-weight: var(--fw-head); font-size: var(--fs-hero); line-height: 1.04; overflow-wrap: break-word; }
   .hl { color: var(--accent); }
-  .lede { margin: 24px 0 0; max-width: 60ch; font-size: clamp(18px, 1rem + 0.35vw, 22px); line-height: 1.55; color: var(--muted); }
-  .pills { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 8px; font-size: 14px; font-weight: 600; }
+  .lede { margin: 24px 0 0; max-width: 60ch; font-size: var(--fs-lead); line-height: 1.55; color: var(--muted); }
+  .pills { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 8px; font-size: var(--fs-sm); font-weight: 600; }
   .ctas { margin-top: 32px; display: flex; flex-wrap: wrap; gap: 12px; }
   .block { padding-top: clamp(64px, 7vw, 120px); }
-  .about { margin: clamp(64px, 7vw, 120px) 0; padding: clamp(32px, 4vw, 72px); display: grid; grid-template-columns: 1fr; gap: clamp(32px, 4vw, 80px); background: var(--card); border: 1px solid var(--border); border-radius: 12px; }
-  .eyebrow { margin: 0 0 16px; font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); }
-  .quote { margin: 0; font-weight: 700; font-size: clamp(28px, 1.2rem + 1.6vw, 44px); line-height: 1.15; }
-  .qm { display: block; height: 0.5em; margin: 0.1em 0 0.12em -0.04em; font-family: Georgia, 'Times New Roman', serif; font-size: 2.4em; line-height: 1; color: var(--amber); opacity: 0.6; }
+  .about { margin: clamp(64px, 7vw, 120px) 0; padding: clamp(32px, 4vw, 72px); display: grid; grid-template-columns: 1fr; gap: clamp(32px, 4vw, 80px); background: var(--card); border: 1px solid var(--border); border-radius: var(--r); }
+  .eyebrow { margin: 0 0 16px; font-size: var(--fs-xs); font-weight: 700; letter-spacing: var(--tracking-caps); text-transform: uppercase; color: var(--accent); }
+  .quote { margin: 0; font-weight: var(--fw-head); font-size: var(--fs-quote); line-height: 1.15; }
+  .qm { display: block; height: 0.5em; margin: 0.1em 0 0.12em -0.04em; font-family: var(--quote-mark); font-size: 2.4em; line-height: 1; color: var(--amber); opacity: 0.6; }
   .facts { margin: 32px 0 0; display: grid; gap: 0; border-top: 1px solid var(--border); }
-  .facts div { display: grid; grid-template-columns: 110px 1fr; gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--border); font-size: 15px; }
+  .facts div { display: grid; grid-template-columns: 110px 1fr; gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--border); font-size: var(--fs-md); }
   .facts dt { color: var(--muted); font-weight: 600; }
   .facts dd { margin: 0; }
-  .about-body p { margin: 0 0 22px; max-width: var(--measure); color: var(--ink-3); font-size: clamp(17px, 0.95rem + 0.3vw, 19px); line-height: 1.7; }
-  .about-body .lead { font-size: clamp(20px, 1.05rem + 0.5vw, 24px); line-height: 1.5; color: #EEF4FA; margin-bottom: 26px; }
+  .about-body p { margin: 0 0 22px; max-width: var(--measure); color: var(--ink-3); font-size: var(--fs-prose); line-height: 1.7; }
+  .about-body .lead { font-size: var(--fs-lead-lg); line-height: 1.5; color: var(--ink-bright); margin-bottom: 26px; }
   .about-body p:last-of-type { margin-bottom: 0; }
   @media (min-width: 1000px) {
     .about { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
   }
-  .resume { font-weight: 600; font-size: 15px; color: var(--accent); }
+  .resume { font-weight: 600; font-size: var(--fs-md); color: var(--accent); }
   @media (min-width: 1100px) {
     .hero-text { max-width: 62%; }
   }

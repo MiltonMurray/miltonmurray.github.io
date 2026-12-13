@@ -13,12 +13,12 @@ const d = post.data;
   <span class="more">Read post <span class="arrow" aria-hidden="true">→</span></span>
 </a>
 <style>
-  .post-card { display: flex; flex-direction: column; gap: 12px; min-width: 0; padding: 26px; background: var(--card); border: 1px solid var(--border); border-radius: 12px; transition: border-color 0.15s, transform 0.15s; }
-  .cover { display: block; width: calc(100% + 52px); max-width: none; height: auto; aspect-ratio: 1200 / 630; object-fit: cover; margin: -26px -26px 4px; border-bottom: 1px solid var(--border); border-radius: 12px 12px 0 0; }
+  .post-card { display: flex; flex-direction: column; gap: 12px; min-width: 0; padding: 26px; background: var(--card); border: 1px solid var(--border); border-radius: var(--r); transition: border-color 0.15s, transform 0.15s; }
+  .cover { display: block; width: calc(100% + 52px); max-width: none; height: auto; aspect-ratio: 1200 / 630; object-fit: cover; margin: -26px -26px 4px; border-bottom: 1px solid var(--border); border-radius: var(--r) var(--r) 0 0; }
   .post-card:hover { text-decoration: none; border-color: var(--accent); transform: translateY(-2px); }
-  .meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 13px; color: var(--muted); }
-  .title { font-family: var(--head); font-weight: 600; font-size: 22px; line-height: 1.25; }
-  .desc { color: var(--muted); font-size: 16px; }
-  .more { margin-top: auto; padding-top: 8px; font-size: 15px; font-weight: 600; color: var(--accent); }
+  .meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: var(--fs-xs); color: var(--muted); }
+  .title { font-family: var(--head); font-weight: 600; font-size: var(--fs-2xl); line-height: 1.25; }
+  .desc { color: var(--muted); font-size: var(--fs-base); }
+  .more { margin-top: auto; padding-top: 8px; font-size: var(--fs-md); font-weight: 600; color: var(--accent); }
   @media (prefers-reduced-motion: reduce) { .post-card { transition: none; } .post-card:hover { transform: none; } }
 </style>

@@ -31,11 +31,11 @@ const descriptions: Record<string, string> = {
 </Base>
 <style>
   .list-page { padding-bottom: 88px; }
-  h1 { margin: 24px 0 8px; font-weight: 700; font-size: clamp(36px, 7vw, 56px); line-height: 1.1; }
-  .intro { margin: 0 0 24px; color: var(--muted); font-size: 18px; }
+  h1 { margin: 24px 0 8px; font-weight: var(--fw-head); font-size: var(--fs-page); line-height: 1.1; }
+  .intro { margin: 0 0 24px; color: var(--muted); font-size: var(--fs-lg); }
   .intro a { color: var(--accent); }
   .filters { display: flex; flex-wrap: wrap; gap: 4px 24px; margin: 0 0 8px; border-bottom: 1px solid var(--border); }
-  .filters a { padding: 10px 0; margin-bottom: -1px; border-bottom: 2px solid transparent; font-size: 15px; font-weight: 600; color: var(--muted); text-decoration: none; }
+  .filters a { padding: 10px 0; margin-bottom: -1px; border-bottom: 2px solid transparent; font-size: var(--fs-md); font-weight: 600; color: var(--muted); text-decoration: none; }
   .filters a:hover { color: var(--ink); }
   .filters a[aria-current='page'] { color: var(--ink); border-bottom-color: var(--accent); }
   .filters a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 2px; }

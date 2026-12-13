@@ -52,16 +52,16 @@ const has = startedAs.length || buildsOn.length || followedBy.length || series.l
 ) : null}
 <style>
   .connections { margin: 48px 0 0; padding-top: 28px; border-top: 1px solid var(--border); }
-  h2 { margin: 0 0 20px; font-family: var(--head); font-weight: 600; font-size: 22px; }
+  h2 { margin: 0 0 20px; font-family: var(--head); font-weight: 600; font-size: var(--fs-2xl); }
   .group + .group { margin-top: 22px; }
-  h3 { margin: 0 0 10px; font-size: 13px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+  h3 { margin: 0 0 10px; font-size: var(--fs-xs); font-weight: 600; text-transform: uppercase; color: var(--muted); }
   .sn { text-transform: none; letter-spacing: 0; color: var(--ink-3); }
   ul, ol { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; }
   ol { counter-reset: s; }
   ol li { counter-increment: s; position: relative; padding-left: 30px; }
-  ol li::before { content: counter(s); position: absolute; left: 0; top: 1px; font-size: 13px; font-weight: 600; color: var(--muted); }
-  li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; font-size: 16px; }
+  ol li::before { content: counter(s); position: absolute; left: 0; top: 1px; font-size: var(--fs-xs); font-weight: 600; color: var(--muted); }
+  li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; font-size: var(--fs-base); }
   li a { color: var(--accent); font-weight: 500; }
   .here { color: var(--ink); font-weight: 600; }
-  .m { font-size: 13px; color: var(--muted); }
+  .m { font-size: var(--fs-xs); color: var(--muted); }
 </style>
