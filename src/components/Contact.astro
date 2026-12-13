@@ -1,6 +1,7 @@
 ---
 import { siGithub, siX } from 'simple-icons';
 import { SITE, CONNECT } from '../site';
+import ArrowLink from './ArrowLink.astro';
 
 const socials = [
   CONNECT.linkedin && { label: 'LinkedIn', href: CONNECT.linkedin, kind: 'linkedin' },
@@ -44,7 +45,7 @@ const socials = [
     <p class="copy">© {new Date().getFullYear()} {SITE.name}</p>
     <p class="tag">Designed, built, and continuously improved.</p>
   </div>
-  <a class="top" href="#top">Back to top <span aria-hidden="true">↑</span></a>
+  <ArrowLink dir="up" href="#top">Back to top</ArrowLink>
 </footer>
 
 <script>
@@ -79,7 +80,6 @@ const socials = [
   .site-footer { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px; margin-top: clamp(48px, 5vw, 80px); padding: 28px 0 40px; border-top: 1px solid var(--border); }
   .copy { margin: 0; font-size: var(--fs-md); color: var(--ink-3); }
   .tag { margin: 4px 0 0; font-size: var(--fs-xs); color: var(--muted); }
-  .top { font-size: var(--fs-md); font-weight: 600; color: var(--accent); }
   @media (min-width: 1000px) {
     .contact { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
     .actions { justify-content: flex-end; }

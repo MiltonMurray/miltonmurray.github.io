@@ -2,6 +2,7 @@
 import { render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import Connections from '../../components/Connections.astro';
+import ArrowLink from '../../components/ArrowLink.astro';
 import { getPosts, formatDate, readingMinutes, getConnections, TYPES } from '../../lib';
 
 export async function getStaticPaths() {
@@ -19,7 +20,7 @@ const links = await getConnections(post);
 ---
 <Base title={d.title} description={d.description} type="article" publishedTime={d.pubDate} image={d.cover}>
   <main id="main" class="reading">
-    <a class="back" href="/blog/">← All posts</a>
+    <ArrowLink class="back" dir="back" href="/blog/">All posts</ArrowLink>
     <article>
       <header class="head">
         <div class="meta"><span class="kind">{TYPES[d.type].label}</span><span class="chip chip-accent">{d.tag}</span><span><time datetime={d.pubDate.toISOString()}>{formatDate(d.pubDate)}</time> · {minutes} min read</span></div>
@@ -34,11 +35,11 @@ const links = await getConnections(post);
     <section class="follow">
       <div class="fh">Follow along</div>
       <p>Notes on backend engineering, distributed systems, and agentic AI.</p>
-      <a href="/rss.xml">Subscribe via RSS →</a>
+      <ArrowLink href="/rss.xml">Subscribe via RSS</ArrowLink>
     </section>
     <nav class="page-foot" aria-label="More posts">
-      {older ? <a class="muted" href={`/blog/${older.id}/`}>← Previous: {older.data.title}</a> : <span></span>}
-      {newer && <a class="accent" href={`/blog/${newer.id}/`}>Next: {newer.data.title} →</a>}
+      {older ? <ArrowLink dir="back" href={`/blog/${older.id}/`}>Previous: {older.data.title}</ArrowLink> : <span></span>}
+      {newer && <ArrowLink href={`/blog/${newer.id}/`}>Next: {newer.data.title}</ArrowLink>}
     </nav>
   </main>
 </Base>
@@ -53,5 +54,4 @@ const links = await getConnections(post);
   .follow { margin: 48px 0 0; padding: 28px; background: var(--card); border: 1px solid var(--border); border-radius: var(--r); font-size: var(--fs-base); }
   .fh { font-family: var(--head); font-weight: 600; font-size: var(--fs-xl); margin-bottom: 6px; }
   .follow p { margin: 0 0 14px; color: var(--ink-3); }
-  .follow a { font-weight: 600; color: var(--accent); }
 </style>

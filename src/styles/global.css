@@ -120,9 +120,12 @@ img { max-width: 100%; height: auto; }
 
 .section-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 12px; margin-bottom: 32px; padding-top: 28px; border-top: 1px solid var(--border); }
 .section-head h2 { margin: 0; font-size: var(--fs-section); }
-.section-head a { font-size: var(--fs-sm); font-weight: 500; color: var(--ink); }
+.text-link { display: inline-flex; align-items: baseline; gap: 0.35em; font-size: var(--fs-md); font-weight: 600; color: var(--accent); }
+.text-link:hover, a:hover .text-link { text-decoration: none; color: var(--accent-hover); }
 .arrow { display: inline-block; transition: transform 0.2s; }
 a:hover .arrow, a:focus-visible .arrow { transform: translateX(4px); }
+a:hover .arrow[data-dir='back'], a:focus-visible .arrow[data-dir='back'] { transform: translateX(-4px); }
+a:hover .arrow[data-dir='up'], a:focus-visible .arrow[data-dir='up'] { transform: translateY(-3px); }
 
 .card-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: clamp(16px, 1.5vw, 28px); }
 .project-card { transition: border-color 0.2s, transform 0.2s; min-width: 0; background: var(--card); border: 1px solid var(--border); border-radius: var(--r); overflow: hidden; display: flex; flex-direction: column; }
@@ -142,7 +145,7 @@ a:hover .arrow, a:focus-visible .arrow { transform: translateX(4px); }
 .post-row .d { display: block; color: var(--muted); font-size: var(--fs-base); }
 .post-row .meta { display: flex; gap: 12px; align-items: center; font-size: var(--fs-xs); color: var(--muted); white-space: nowrap; }
 
-.back { display: inline-block; margin-top: 24px; font-size: var(--fs-md); font-weight: 500; color: var(--muted); }
+.back { margin-top: 24px; }
 
 .prose { color: var(--ink-3); font-size: var(--fs-prose); line-height: 1.7; }
 .prose > :is(p, ul, ol, h2, h3, blockquote) { max-width: var(--reading); }
@@ -178,9 +181,7 @@ a:hover .arrow, a:focus-visible .arrow { transform: translateX(4px); }
 .prose hr { border: 0; border-top: 1px solid var(--border); margin: 40px 0; }
 .prose img { border-radius: var(--r); border: 1px solid var(--border); }
 
-.page-foot { display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; padding-top: 56px; padding-bottom: 72px; font-size: var(--fs-md); font-weight: 600; }
-.page-foot .muted { color: var(--muted); }
-.page-foot .accent { color: var(--accent); }
+.page-foot { display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; padding-top: 56px; padding-bottom: 72px; }
 
 /* Sections fade up as they enter the viewport. Only hidden when JS has run, so content never disappears without it. */
 .js .reveal { opacity: 0; transform: translateY(16px); transition: opacity 0.5s ease, transform 0.5s ease; }

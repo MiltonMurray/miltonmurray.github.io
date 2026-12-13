@@ -1,6 +1,7 @@
 ---
 import type { CollectionEntry } from 'astro:content';
 import { formatDate, readingMinutes, TYPES } from '../lib';
+import ArrowLink from './ArrowLink.astro';
 interface Props { post: CollectionEntry<'blog'> }
 const { post } = Astro.props;
 const d = post.data;
@@ -10,7 +11,7 @@ const d = post.data;
   <span class="meta"><span class="kind">{TYPES[d.type].label}</span><span class="chip chip-accent">{d.tag}</span><time datetime={d.pubDate.toISOString()}>{formatDate(d.pubDate)}</time><span aria-hidden="true">·</span><span>{readingMinutes(post.body ?? '')} min read</span></span>
   <span class="title">{d.title}</span>
   <span class="desc">{d.description}</span>
-  <span class="more">Read post <span class="arrow" aria-hidden="true">→</span></span>
+  <ArrowLink as="span" class="more">Read post</ArrowLink>
 </a>
 <style>
   .post-card { display: flex; flex-direction: column; gap: 12px; min-width: 0; padding: 26px; background: var(--card); border: 1px solid var(--border); border-radius: var(--r); transition: border-color 0.15s, transform 0.15s; }
@@ -19,6 +20,6 @@ const d = post.data;
   .meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: var(--fs-xs); color: var(--muted); }
   .title { font-family: var(--head); font-weight: 600; font-size: var(--fs-2xl); line-height: 1.25; }
   .desc { color: var(--muted); font-size: var(--fs-base); }
-  .more { margin-top: auto; padding-top: 8px; font-size: var(--fs-md); font-weight: 600; color: var(--accent); }
+  .post-card :global(.more) { margin-top: auto; padding-top: 8px; }
   @media (prefers-reduced-motion: reduce) { .post-card { transition: none; } .post-card:hover { transform: none; } }
 </style>

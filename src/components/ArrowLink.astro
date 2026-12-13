@@ -1,0 +1,18 @@
+---
+// The site's one text link with an arrow: "View all posts →", "← All work", "Back to top ↑".
+// Color, size, weight and the hover nudge all come from .text-link in global.css,
+// so every one of these links looks and moves the same.
+// Use as="span" inside an element that is already a link (like a card).
+interface Props {
+  href?: string;
+  dir?: 'next' | 'back' | 'up';
+  as?: 'a' | 'span';
+  class?: string;
+}
+const { href, dir = 'next', as = 'a', class: cls } = Astro.props;
+const glyph = { next: '→', back: '←', up: '↑' }[dir];
+const Tag = as;
+---
+<Tag href={as === 'a' ? href : undefined} class:list={['text-link', cls]}>
+  {dir === 'back' && <span class="arrow" data-dir="back" aria-hidden="true">{glyph}</span>}<slot />{dir !== 'back' && <span class="arrow" data-dir={dir} aria-hidden="true">{glyph}</span>}
+</Tag>

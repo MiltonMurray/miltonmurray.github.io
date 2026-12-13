@@ -2,6 +2,7 @@
 import { render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import Connections from '../../components/Connections.astro';
+import ArrowLink from '../../components/ArrowLink.astro';
 import { getProjects, getConnections } from '../../lib';
 
 export async function getStaticPaths() {
@@ -17,7 +18,7 @@ const ai = d.ai && [d.ai.summary, d.ai.delegated, d.ai.reviewed, d.ai.proof].som
 ---
 <Base title={d.title} description={d.summary} type="article">
   <main id="main" class="narrow">
-    <a class="back" href="/work/">← All work</a>
+    <ArrowLink class="back" dir="back" href="/work/">All work</ArrowLink>
     <article>
       <header class="head">
         <div class="chips">
@@ -57,7 +58,7 @@ const ai = d.ai && [d.ai.summary, d.ai.delegated, d.ai.reviewed, d.ai.proof].som
       )}
       <Connections {...links} />
     </article>
-    <nav class="page-foot" aria-label="Case study"><a class="muted" href="/">← Back to home</a><a class="accent" href="/#contact">Work with me →</a></nav>
+    <nav class="page-foot" aria-label="Case study"><ArrowLink dir="back" href="/">Back to home</ArrowLink><ArrowLink href="/#contact">Work with me</ArrowLink></nav>
   </main>
 </Base>
 <style>
