@@ -1,8 +1,8 @@
 # miltonmurray.github.io
 
-**[miltonmurray.github.io](https://miltonmurray.github.io)** · Personal site and engineering blog of Milton Murray, backend software engineer.
+**[miltonmurray.dev](https://miltonmurray.dev)** · Personal site and engineering blog of Milton Murray, backend software engineer.
 
-[![Home page of miltonmurray.github.io](.github/screenshot.jpg)](https://miltonmurray.github.io)
+[![Home page of miltonmurray.dev](.github/screenshot.jpg)](https://miltonmurray.dev)
 
 Case studies of backend systems I've built, and writing on backend engineering, distributed systems, and agentic AI.
 
