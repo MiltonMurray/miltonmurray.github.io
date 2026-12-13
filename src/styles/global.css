@@ -142,7 +142,8 @@ a:hover .arrow, a:focus-visible .arrow { transform: translateX(4px); }
 
 .back { display: inline-block; margin-top: 24px; font-size: var(--fs-md); font-weight: 500; color: var(--muted); }
 
-.prose { color: var(--ink); line-height: 1.7; }
+.prose { color: var(--ink-3); line-height: 1.7; }
+.prose :is(h2, h3, strong) { color: var(--ink); }
 .prose > :first-child { margin-top: 0; }
 .prose p { margin: 0 0 24px; }
 .prose h2 { margin: 40px 0 12px; font-weight: 600; font-size: var(--fs-3xl); line-height: 1.25; }
@@ -159,15 +160,10 @@ a:hover .arrow, a:focus-visible .arrow { transform: translateX(4px); }
 .prose table { width: 100%; margin: 28px 0 32px; border-collapse: collapse; font-size: var(--fs-md); line-height: 1.5; }
 .prose thead th { text-align: left; font-weight: 600; color: var(--ink); border-bottom: 1px solid var(--accent); }
 .prose th, .prose td { padding: 10px 16px 10px 0; vertical-align: top; text-align: left; }
-.prose tbody td { border-bottom: 1px solid var(--border); color: var(--ink-2); }
+.prose tbody td { border-bottom: 1px solid var(--border); }
 .prose tbody td:first-child { color: var(--ink); font-weight: 500; white-space: nowrap; }
 .prose tbody tr:last-child td { border-bottom: 0; }
 @media (max-width: 600px) { .prose table { display: block; overflow-x: auto; } }
-.h-anchor { margin-left: 10px; color: var(--muted); font-weight: 500; text-decoration: none !important; opacity: 0; transition: opacity 0.15s, color 0.15s; }
-.prose :is(h2, h3):hover .h-anchor, .h-anchor:focus-visible { opacity: 1; }
-.h-anchor:hover { color: var(--accent); }
-@media (hover: none) { .h-anchor { opacity: 0.5; } }
-@media (prefers-reduced-motion: reduce) { .h-anchor { transition: none; } }
 .prose code { font-family: var(--mono); font-size: 0.9em; background: var(--chip); padding: 2px 6px; border-radius: var(--r-sm); }
 .prose pre { margin: 0 0 24px; padding: 20px; background: var(--card) !important; border: 1px solid var(--border); border-radius: var(--r); font-size: var(--fs-md); line-height: 1.6; overflow-x: auto; }
 .prose pre code { background: none; padding: 0; font-size: inherit; }
